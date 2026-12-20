@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpsMath prelaunch world blueprint</title>
+<meta name="claude:search" content="A 2D isometric blueprint of the OpsMath prelaunch website, where the whole site is one tile world of eight zones (hero, try a trick, snap a question, flow of learning, builders, for parents, FAQ, footer) joined by a road. A ball character rolls along the road; a scroll slider, section buttons and a tour show how it moves. A second view shows the hero zone as the camera sees it, with the headline, waitlist form and the ball's intro as a playable storyboard. Dark blueprint with pink tile outlines, lime road and violet ball.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/blueprint.css">
+<link rel="stylesheet" href="css/hero.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>OpsMath prelaunch world: blueprint</h1>
+    <p>The whole site is one isometric tile world. Each section is a zone, a road joins them, and the ball rolls from zone to zone as the visitor scrolls or taps.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" data-tab="map" aria-selected="true">World map</button>
+    <button type="button" role="tab" data-tab="hero" aria-selected="false">Zone 1: Hero</button>
+  </div>
+</header>
+
+<div class="view layout" id="view-map">
+  <div class="map" id="map" tabindex="0" aria-label="World map. Use the controls beside it to move the ball."></div>
+
+  <aside class="side" aria-label="Blueprint controls and section details">
+    <div class="controls">
+      <div class="btns">
+        <button class="btn" id="play" type="button" aria-pressed="false">Play the tour</button>
+        <button class="btn sec" id="prev" type="button">Previous</button>
+        <button class="btn sec" id="next" type="button">Next</button>
+      </div>
+      <label class="lab" for="scroll">Page scroll <output id="scrollOut">0% down the page</output></label>
+      <input type="range" id="scroll" min="0" max="1000" value="0" step="1">
+      <p class="hint">Drag this like a scroll bar: the ball follows the road, and the camera follows the ball.</p>
+      <div class="row">
+        <fieldset class="seg"><legend class="sr">Camera</legend>
+          <label><input type="radio" name="view" value="desktop" checked> Desktop camera</label>
+          <label><input type="radio" name="view" value="mobile"> Phone camera</label>
+        </fieldset>
+        <label class="chk"><input type="checkbox" id="follow" checked> Follow the ball</label>
+      </div>
+    </div>
+
+    <nav class="chips" aria-label="Sections">
+      <button type="button" data-goto="0">1 Hero</button>
+      <button type="button" data-goto="1">2 Try a trick</button>
+      <button type="button" data-goto="2">3 Snap a question</button>
+      <button type="button" data-goto="3">4 Flow of learning</button>
+      <button type="button" data-goto="4">5 Builders</button>
+      <button type="button" data-goto="5">6 For parents</button>
+      <button type="button" data-goto="6">7 FAQ</button>
+      <button type="button" data-goto="7">8 Footer</button>
+    </nav>
+
+    <section class="card" aria-live="polite">
+      <h2 id="zn">1. Hero</h2>
+      <h3>On screen (HTML)</h3><ul id="zcontent"></ul>
+      <h3>Objects in the zone</h3><ul id="zobjects"></ul>
+      <h3>What the ball does</h3><p id="zball"></p>
+      <h3>Camera</h3><p id="zcamera"></p>
+      <h3>On a phone</h3><p id="zmobile"></p>
+    </section>
+
+    <section class="card rules">
+      <h2>How the ball moves</h2>
+      <ol>
+        <li><b>Scroll moves it.</b> Page scroll maps to distance along the road. Scrolling down rolls the ball forward, scrolling up rolls it back, and the camera eases after it.</li>
+        <li><b>It stops at every section.</b> Each zone has one stop tile (the dashed ring). Scroll snaps gently to stops, and that section's text and buttons fade in there.</li>
+        <li><b>Taps send it.</b> A nav link or a tapped object rolls the ball along the road to that stop, in at most 1.6 seconds; far jumps speed up. The page scroll catches up to match.</li>
+        <li><b>Inside a zone it acts.</b> Answer tiles, cubes and pedestals move the ball within the zone; the road stays open the whole time.</li>
+        <li><b>It always rolls on tiles,</b> tile by tile, and turns to face where it is going. It never passes through an object.</li>
+        <li><b>Calm when asked.</b> With reduce motion on, the camera cuts from stop to stop and the ball doesn't roll.</li>
+        <li><b>Text is always real.</b> Every section's words are HTML over the world, so search engines and screen readers get all of it, and the page works without 3D.</li>
+      </ol>
+    </section>
+
+    <section class="card legend">
+      <h2>Key</h2>
+      <ul>
+        <li><span class="sw tile"></span>World tile</li>
+        <li><span class="sw road"></span>Road between sections</li>
+        <li><span class="sw stop"></span>Stop tile, where each section opens</li>
+        <li><span class="sw lime"></span>Lime object: the one to notice in that zone</li>
+        <li><span class="sw cam"></span>What the camera shows</li>
+      </ul>
+    </section>
+
+    <section class="card refs">
+      <h2>Your references</h2>
+      <div class="refgrid">
+        <figure><img src="reference/character-style-reference.png" alt="A soft white robot with a violet glass helmet, the style reference for the character"><figcaption>Character style (someone else's design, style only)</figcaption></figure>
+        <figure><img src="reference/isometric-tiles-reference.png" alt="Rounded diamond tiles in pink outline with a green screen frame over them"><figcaption>Tile grid and camera frame</figcaption></figure>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<section class="view hero" id="view-hero" hidden aria-labelledby="hero-h">
+ <div id="hero-view" class="hero-grid">
+  <div class="hero-left">
+    <div class="hero-bar">
+      <h2 id="hero-h">Zone 1: Hero, as the camera sees it</h2>
+      <div class="row">
+        <fieldset class="seg"><legend class="sr">Device</legend>
+          <label><input type="radio" name="hview" value="desktop" checked> Desktop</label>
+          <label><input type="radio" name="hview" value="mobile"> Phone</label>
+        </fieldset>
+        <button class="btn sm" id="replay" type="button">Replay the intro</button>
+      </div>
+    </div>
+    <div class="camera" data-view="desktop">
+      <svg class="cam" viewBox="0 0 1280 720" role="img" aria-label="Hero zone: tiles, the OpsMath wordmark wall, the waitlist console, the Try a trick pad and the ball"></svg>
+      <div class="overlay">
+        <div class="m-nav"><b class="bn">OpsMath</b><span class="m-pill">Join the waitlist</span></div>
+        <div class="m-copy">
+          <p class="m-eyebrow">SAT® Math, trick by trick</p>
+          <h3 class="m-h1">Every SAT® Math question type has a <span class="m-hl">fastest way</span>.</h3>
+          <p class="m-sub">Learn the trick for each one, practise it on the clock, and fix every mistake trick by trick.</p>
+          <form class="m-form" novalidate>
+            <label class="sr" for="m-email">Your email</label>
+            <div class="m-row"><input id="m-email" type="email" autocomplete="email" placeholder="you@example.com"><button class="m-join" type="submit">Join the waitlist</button></div>
+            <p class="m-err" aria-live="polite"></p>
+          </form>
+          <div class="m-joined" hidden role="status"><b>You'd be #1,248 in line.</b> Share your link to move up. <span>(sample)</span></div>
+          <div class="m-under"><button class="m-cta" type="button">Try a trick ↓</button><span class="m-note">Free · For students 13+ · Not affiliated with College Board</span></div>
+        </div>
+      </div>
+      <p class="next-note" hidden>The ball heads down the road to Zone 2: Try a trick.</p>
+    </div>
+    <p class="hint">Hover or tab to "Try a trick" to see the ball roll to its pad. Click it to send the ball down the road. Join with any email to see the console light up. Nothing is saved.</p>
+  </div>
+
+  <div class="hero-right">
+    <section class="card">
+      <h2>Storyboard</h2>
+      <ol class="steps">
+        <li data-step="1" tabindex="0"><b>0 to 0.7 s, page loads.</b> The headline, form and button render first as HTML. Tiles rise in from back to front, 40 ms apart.</li>
+        <li data-step="2" tabindex="0"><b>0.9 s, the ball drops</b> onto its stop tile, squashes on landing and bounces once.</li>
+        <li data-step="3" tabindex="0"><b>1.7 s, it wakes.</b> Lime eyes and orbit ring switch on. It idles with a small bob, and its eyes follow the cursor.</li>
+        <li data-step="4" tabindex="0"><b>Hover or focus Try a trick:</b> the ball rolls onto the lime pad, which glows. Moving away sends it back.</li>
+        <li data-step="5" tabindex="0"><b>Click Try a trick or scroll:</b> it rolls off the zone and down the road; the camera follows to Zone 2.</li>
+        <li data-step="6" tabindex="0"><b>Join the waitlist:</b> it rolls to the console, the screen turns lime, it hops, and the form shows the place in line.</li>
+      </ol>
+      <p class="hint">Click a step to play it.</p>
+    </section>
+
+    <section class="card">
+      <h2>Copy</h2>
+      <ul class="kv">
+        <li><span>Small line above</span>SAT® Math, trick by trick</li>
+        <li><span>Headline</span>Every SAT® Math question type has a fastest way.</li>
+        <li><span>Subline</span>Learn the trick for each one, practise it on the clock, and fix every mistake trick by trick.</li>
+        <li><span>Main action</span>Email field + Join the waitlist</li>
+        <li><span>Second action</span>Try a trick ↓ (sends the ball to Zone 2)</li>
+        <li><span>Trust line</span>Free · For students 13+ · Not affiliated with College Board</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Layout</h2>
+      <ul>
+        <li><b>Desktop:</b> nav bar 64 px. Copy column on the left, about 38% of the width, centered vertically. The zone sits right of center with the ball at about 62% across and 55% down.</li>
+        <li><b>Phone:</b> copy on top with the form full width; the zone sits in the lower half with the ball centered. The Join button stays reachable without scrolling on a 390 by 844 screen.</li>
+        <li><b>The wordmark wall</b> stands behind the ball, like the big letters in your character reference. It carries the name only, so a rename changes one value.</li>
+        <li><b>Road out:</b> lime-tinted tiles leave the zone to the right, so the next step is visible before anyone scrolls.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Form states</h2>
+      <ul class="kv">
+        <li><span>Idle</span>Placeholder, Join button in violet</li>
+        <li><span>Not valid</span>Checked when the field loses focus: "That email looks incomplete."</li>
+        <li><span>Sending</span>Button shows a spinner; the ball turns toward the console</li>
+        <li><span>Joined</span>Place in line and referral link; console lights; ball hops</li>
+        <li><span>Already joined</span>"You're already in line at #…" with the same referral link</li>
+        <li><span>Error</span>"Couldn't join just now. Try again." The ball stays put</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Rules for this zone</h2>
+      <ul>
+        <li>Text and form appear before any 3D loads, so the first paint is the headline, not a spinner.</li>
+        <li>The intro plays once per visit, and not at all with reduce motion: the ball is simply there.</li>
+        <li>Eyes follow the cursor only with a mouse; on phones they look at the Join button.</li>
+        <li>Tap targets are at least 44 px; the CTA pad is decoration, the real button is HTML.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>To decide</h2>
+      <ul>
+        <li>Headline wording, if you want a different first line.</li>
+        <li>The character's name, if it gets one.</li>
+        <li>Whether the waitlist shows a live count once it passes about 500.</li>
+      </ul>
+    </section>
+  </div>
+ </div>
+</section>
+
+<script src="../js/world.js"></script>
+<script src="../js/world-model.js"></script>
+<script src="js/blueprint.js"></script>
+<script src="js/hero.js"></script>
+</body>
+</html>
