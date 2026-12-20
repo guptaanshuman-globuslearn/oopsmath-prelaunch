@@ -1,56 +1,32 @@
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpsMath: the fastest way to every SAT® Math question type</title>
-<meta name="description" content="OpsMath teaches the fastest reliable method for every SAT Math question type, then fixes your mistakes trick by trick. Join the waitlist for early access.">
-<meta name="theme-color" content="#5B3DF5">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!--@include head-->
+<title>{{brand.name}}: the fastest way to every SAT® Math question type</title>
+<meta name="description" content="{{brand.name}} teaches the fastest reliable method for every SAT® Math question type, then fixes your mistakes trick by trick. Join the waitlist for early access.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="OpsMath: every SAT® Math question type has a fastest way">
-<meta property="og:description" content="Learn the trick for each question type, practise it on the clock, and fix every mistake trick by trick.">
-<meta name="claude:search" content="The OpsMath prelaunch website: one isometric 3D tile world where a glossy violet ball rolls along a road between eight zones as you scroll, covering the hero and waitlist, a try-a-trick question, snap a question, the learning loop, the builders, a parents section, FAQ and footer. Light lavender world with violet, ink and lime, real HTML text over the 3D scene.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"OpsMath","description":"Trick-first SAT Math prep: the fastest reliable method for every question type."}</script>
+<meta property="og:title" content="{{brand.name}}: every SAT® Math question type has a fastest way">
+<meta property="og:description" content="Learn the trick for each question type, practice it on the clock, and fix every mistake trick by trick.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"{{brand.name}}","url":"{{site.url}}/","description":"Trick-first SAT Math prep: the fastest reliable method for every question type.","email":"{{brand.contactEmail}}"}</script>
+<script type="module" src="/src/main.js"></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
+<body class="home">
 <canvas id="world" aria-hidden="true"></canvas>
-
-<header class="nav">
-  <a class="brand" href="#hero" aria-label="OpsMath home">
-    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="13" y="1" width="6" height="4" rx="1.5" fill="currentColor"/><circle cx="16" cy="18" r="12" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M10.5 18.5l4 4 7.5-9" fill="none" stroke="#D4F55A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <b data-brand>OpsMath</b>
-  </a>
-  <nav aria-label="Sections">
-    <a href="#trick">Try a trick</a>
-    <a href="#flow">How it works</a>
-    <a href="#parents">For parents</a>
-    <a href="#faq">FAQ</a>
-  </nav>
-  <a class="btn sm" href="#join">Join the waitlist</a>
-</header>
+<!--@include nav-->
 
 <main id="main">
 
 <section class="zone" id="hero" data-zone="hero" aria-labelledby="hero-h">
   <div class="panel hero-panel">
     <p class="eyebrow">SAT® Math, trick by trick</p>
-    <h1 id="hero-h">Every SAT® Math question type has a <span class="hl">fastest way</span>.</h1>
-    <p class="lede">Learn the trick for each one, practise it on the clock, and fix every mistake trick by trick.</p>
-    <form class="waitlist" data-source="hero" novalidate>
-      <label for="email-hero">Your email</label>
-      <div class="frow"><input id="email-hero" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button class="btn" type="submit">Join the waitlist</button></div>
-      <p class="ferr" aria-live="polite"></p>
-    </form>
-    <div class="under">
-      <a class="btn lime" href="#trick">Try a trick ↓</a>
-      <span class="small">Free · For students 13+ · Not affiliated with College Board</span>
-    </div>
+    <h1 id="hero-h">Every SAT® Math question type has a <span class="hl">fastest way</span>. Learn it.</h1>
+    <p class="lede">You get about 95 seconds a question. {{brand.name}} teaches the fastest reliable method for each type, then fixes every mistake trick by trick.</p>
+    <!--@include waitlist-form-->
+    <p class="small wl-count" hidden></p>
+    <ul class="chips" aria-label="Good to know">
+      <li>For students 13 and older</li><li>Any device</li><li>Not affiliated with College Board</li>
+    </ul>
+    <div class="under"><a class="btn lime" href="#trick" data-action="hero.try">Try a trick ↓</a></div>
   </div>
 </section>
 
@@ -59,22 +35,37 @@
     <p class="eyebrow">Try a trick · Systems of equations</p>
     <h2 id="trick-h">You have about 95 seconds. Or 10, with the trick.</h2>
     <div class="qbox">
-      <div class="qtop"><span>If both equations are true, what is the value of <i>x</i>?</span><span class="timer" id="timer" role="timer" aria-live="off">1:35</span></div>
-      <div class="eq">3<i>x</i> + 2<i>y</i> = 18<br><i>x</i> + 2<i>y</i> = 10</div>
+      <div class="qtop"><span>If both equations are true, what is the value of <span class="tex" data-tex="x"></span>?</span><span class="timer" id="timer" role="timer" aria-live="off">1:35</span></div>
+      <div class="eq"><span class="tex display" data-tex="\begin{aligned} 3x + 2y &amp;= 18 \\ x + 2y &amp;= 10 \end{aligned}"></span></div>
       <div class="answers" role="group" aria-label="Answer choices">
         <button type="button" class="ans" data-ans="A">A <span>2</span></button>
         <button type="button" class="ans" data-ans="B">B <span>4</span></button>
         <button type="button" class="ans" data-ans="C">C <span>6</span></button>
         <button type="button" class="ans" data-ans="D">D <span>8</span></button>
       </div>
-      <p class="verdict" id="verdict" aria-live="polite">Pick an answer; the ball rolls to it.</p>
+      <p class="verdict" id="verdict" aria-live="polite">Pick an answer, here or on the tiles. The ball rolls to it.</p>
       <div class="ways" id="ways" hidden>
-        <div class="way"><h3>The long way <span>about 60 s</span></h3><ol><li>From the second equation, <i>x</i> = 10 − 2<i>y</i>.</li><li>Substitute: 3(10 − 2<i>y</i>) + 2<i>y</i> = 18, so <i>y</i> = 3.</li><li>Back-substitute: <i>x</i> = 4.</li></ol></div>
-        <div class="way fast"><h3>The trick <span>about 10 s</span></h3><ol><li>Both equations have <b>+ 2<i>y</i></b>.</li><li><mark>Subtract them: 2<i>x</i> = 8.</mark></li><li><i>x</i> = 4. You never needed <i>y</i>.</li></ol></div>
+        <div class="way"><h3>The long way <span>about 60 s</span></h3><ol><li>From the second equation, <span class="tex" data-tex="x = 10 - 2y"></span>.</li><li>Substitute: <span class="tex" data-tex="3(10 - 2y) + 2y = 18"></span>, so <span class="tex" data-tex="y = 3"></span>.</li><li>Back-substitute: <span class="tex" data-tex="x = 4"></span>.</li></ol></div>
+        <div class="way fast"><h3>The trick <span>about 10 s</span></h3><ol><li>Both equations have <b>+ 2<i>y</i></b>.</li><li><mark class="sweep">Subtract them: <span class="tex" data-tex="2x = 8"></span>.</mark></li><li><span class="tex" data-tex="x = 4"></span>. You never needed <span class="tex" data-tex="y"></span>.</li></ol></div>
+        <div class="way"><h3>The Desmos route <span>about 20 s</span></h3><ol><li>Type both equations into Desmos.</li><li>Tap where the lines cross: <span class="tex" data-tex="(4, 3)"></span>.</li><li>Read <span class="tex" data-tex="x = 4"></span>.</li></ol></div>
         <p class="why">Why it works: when one variable has the same coefficient in both equations, subtracting cancels it in one step.</p>
       </div>
     </div>
-    <p class="small">An original question written for this site, not an official SAT question.</p>
+    <p class="small">An original question written for this site, not an official SAT® question.</p>
+  </div>
+</section>
+
+<section class="zone" id="why" data-zone="why" aria-labelledby="why-h">
+  <div class="panel inverse">
+    <p class="eyebrow">Why tricks work on the SAT®</p>
+    <h2 id="why-h">Only the final answer is scored. Speed comes from the method.</h2>
+    <ul class="stats">
+      <li data-stat="0"><b>44</b><span>questions</span></li>
+      <li data-stat="1"><b>70</b><span>minutes</span></li>
+      <li data-stat="2"><b>~95</b><span>seconds each</span></li>
+    </ul>
+    <p>The Digital SAT® Math section is two adaptive modules of 22 questions, with Desmos available throughout. There are no marks for working, so the fastest reliable method for each question type is what lifts a score.</p>
+    <button class="btn sec" type="button" data-action="why.clock">Start the 95-second clock</button>
   </div>
 </section>
 
@@ -83,11 +74,12 @@
     <p class="eyebrow">Snap a question <span class="tag">At launch</span></p>
     <h2 id="snap-h">Stuck on a question? Snap it.</h2>
     <ol class="steps" id="snap-steps">
-      <li><b>See its type.</b> OpsMath names the question type.</li>
+      <li><b>See its type.</b> {{brand.name}} names the question type.</li>
       <li><b>Get the trick.</b> The fastest reliable method, step by step.</li>
       <li><b>Try a similar one.</b> Same trick, new numbers, checked straight away.</li>
     </ol>
-    <button class="btn sec" type="button" id="snap-run">Run a sample through</button>
+    <button class="btn sec" type="button" data-action="snap.run">Run a sample through</button>
+    <p class="small">Demos use our own original questions.</p>
   </div>
 </section>
 
@@ -97,11 +89,38 @@
     <h2 id="flow-h">One loop: learn the trick, use it, fix what you miss.</h2>
     <ol class="steps" id="flow-steps">
       <li><b>Learn the trick</b> for each question type, with why it works.</li>
-      <li><b>Practise and mock</b> in timed SAT format.</li>
+      <li><b>Practice and mock</b> in timed SAT® format.</li>
       <li><b>Mistake book.</b> Every wrong answer is saved next to the trick you needed.</li>
       <li><b>Fixed.</b> New practice on that trick until it sticks.</li>
     </ol>
-    <button class="btn sec" type="button" id="flow-run">Roll the loop</button>
+    <button class="btn sec" type="button" data-action="flow.run">Roll the loop</button>
+  </div>
+</section>
+
+<section class="zone" id="mistakes" data-zone="mistakes" aria-labelledby="mistakes-h">
+  <div class="panel">
+    <p class="eyebrow">Mistake book</p>
+    <h2 id="mistakes-h">Every mistake moves from missed to fixed.</h2>
+    <ul class="mrows" id="mistake-rows">
+      <li class="mrow wrong" data-row="0"><span class="st" aria-hidden="true">✕</span><span><b>Missed</b> · Circle equations<small>Trick: complete the square, read the center</small></span></li>
+      <li class="mrow warning" data-row="1"><span class="st" aria-hidden="true">↻</span><span><b>Practicing</b> · Percent change<small>Trick: one multiplier per change</small></span></li>
+      <li class="mrow correct" data-row="2"><span class="st" aria-hidden="true">✓</span><span><b>Fixed</b> · Systems of equations<small>Trick: subtract to cancel</small></span></li>
+    </ul>
+    <button class="btn sec" type="button" data-action="mistakes.run">Fix a mistake</button>
+    <p class="small">Sample rows, to show how the mistake book works.</p>
+  </div>
+</section>
+
+<section class="zone" id="parents" data-zone="parents" aria-labelledby="parents-h">
+  <div class="panel">
+    <p class="eyebrow">For parents</p>
+    <h2 id="parents-h">A focused SAT® Math plan that shows where your teen loses points, and fixes it.</h2>
+    <div class="cards">
+      <div class="c" data-card="0"><h3>Clear on price</h3><p>Prices in US dollars, shown before anyone signs up, with a plain refund policy.</p></div>
+      <div class="c" data-card="1"><h3>Private by design</h3><p>We collect only what the product needs. No selling data, no ads. For students 13 and older.</p></div>
+      <div class="c" data-card="2"><h3>Practice that targets real gaps</h3><p>Every mistake is saved with the method that solves it, so time goes to the question types your teen actually misses.</p></div>
+    </div>
+    <p><a href="/parents/">See how it works for parents →</a></p>
   </div>
 </section>
 
@@ -110,23 +129,12 @@
     <p class="eyebrow">Builders</p>
     <h2 id="builders-h">Who's building it</h2>
     <div class="people">
-      <button type="button" class="person" data-pedestal="0"><span class="ph" aria-hidden="true"></span><span><b>Founder name</b><small>Math or teaching background, one line</small></span></button>
-      <button type="button" class="person" data-pedestal="1"><span class="ph" aria-hidden="true"></span><span><b>Co-founder name</b><small>Role and background, one line</small></span></button>
-      <button type="button" class="person" data-pedestal="2"><span class="ph" aria-hidden="true"></span><span><b>Math reviewer name</b><small>Credentials, one line</small></span></button>
+      <button type="button" class="person" data-action="builders.person:0"><span class="ph" aria-hidden="true"></span><span><b>Founder name</b><small>Math or teaching background, one line</small></span></button>
+      <button type="button" class="person" data-action="builders.person:1"><span class="ph" aria-hidden="true"></span><span><b>Co-founder name</b><small>Role and background, one line</small></span></button>
+      <button type="button" class="person" data-action="builders.person:2"><span class="ph" aria-hidden="true"></span><span><b>Math reviewer name</b><small>Credentials, one line</small></span></button>
     </div>
     <p class="small todo">Placeholders: add the real team before going live.</p>
-  </div>
-</section>
-
-<section class="zone" id="parents" data-zone="parents" aria-labelledby="parents-h">
-  <div class="panel">
-    <p class="eyebrow">For parents</p>
-    <h2 id="parents-h">A focused plan that shows where your teen loses points.</h2>
-    <div class="cards">
-      <div class="c"><h3>Clear on price</h3><p>Prices in US dollars, shown before anyone signs up, with a plain refund policy.</p></div>
-      <div class="c"><h3>Private by design</h3><p>We collect only what the product needs. No selling data, no ads. For students 13 and older.</p></div>
-      <div class="c"><h3>Practice that targets real gaps</h3><p>Every mistake is saved with the method that solves it, so time goes to the question types your teen actually misses.</p></div>
-    </div>
+    <p><a href="/about/">About the team →</a></p>
   </div>
 </section>
 
@@ -135,49 +143,29 @@
     <p class="eyebrow">FAQ</p>
     <h2 id="faq-h">Questions</h2>
     <div class="faq">
-      <details data-cube="0"><summary>When does it launch?</summary><p>The date isn't set yet. Waitlist members get access first, in small batches by place in line.</p></details>
-      <details data-cube="1"><summary>How much will it cost?</summary><p>The price will be in US dollars and shown before you sign up. Waitlist members hear it first.</p></details>
-      <details data-cube="2"><summary>Is this affiliated with College Board?</summary><p>No. SAT® is a College Board trademark, and College Board isn't affiliated with and doesn't endorse this product. All our practice questions are original.</p></details>
-      <details data-cube="3"><summary>Which devices does it work on?</summary><p>Any phone, tablet or laptop with a modern browser.</p></details>
-      <details data-cube="4"><summary>What do you do with my email?</summary><p>We use it only for waitlist and launch updates. We never sell it, and you can unsubscribe any time.</p></details>
+      <details data-faq="0"><summary>When does it launch?</summary><p>The date isn't set yet. Waitlist members get access first, in small batches by place in line.</p></details>
+      <details data-faq="1"><summary>How much will it cost?</summary><p>The price will be in US dollars and shown before you sign up. Waitlist members hear it first.</p></details>
+      <details data-faq="2"><summary>Is this affiliated with College Board?</summary><p>No. SAT® is a College Board trademark, and College Board isn't affiliated with and doesn't endorse this product. All our practice questions are original.</p></details>
+      <details data-faq="3"><summary>Which devices does it work on?</summary><p>Any phone, tablet or laptop with a modern browser.</p></details>
+      <details data-faq="4"><summary>What do you do with my email?</summary><p>We use it only for waitlist and launch updates. We never sell it, and you can unsubscribe any time.</p></details>
+      <details data-faq="5"><summary>What about GMAT and GRE?</summary><p>We start with SAT® Math only. GMAT and GRE can follow on the same system later.</p></details>
     </div>
   </div>
 </section>
 
 <section class="zone" id="join" data-zone="footer" aria-labelledby="join-h">
-  <div class="panel">
+  <div class="panel inverse">
     <p class="eyebrow">Get in before launch</p>
     <h2 id="join-h">Join the waitlist. Share your link to move up the line.</h2>
-    <form class="waitlist" data-source="footer" novalidate>
-      <label for="email-footer">Your email</label>
-      <div class="frow"><input id="email-footer" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button class="btn" type="submit">Join the waitlist</button></div>
-      <p class="ferr" aria-live="polite"></p>
-    </form>
+    <!--@include waitlist-form-->
+    <ol class="tier-preview"><li><b>1 friend</b> The trick sheet</li><li><b>3 friends</b> Early access</li><li><b>5 friends</b> A free month</li></ol>
   </div>
-  <footer class="foot">
-    <nav aria-label="Footer"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a><span>Contact: <span data-contact>hello@opsmath.com</span></span></nav>
-    <p data-disclaimer>SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p>
-    <p>© <span id="year">2026</span> <span data-brand>OpsMath</span></p>
-  </footer>
+  <!--@include footer-->
 </section>
 
 </main>
 
-<template id="joined-tpl">
-  <div class="joined" role="status" tabindex="-1">
-    <p class="jt"></p>
-    <div class="ref"><code></code><button class="btn sm" type="button" data-copy>Copy link</button></div>
-    <p class="jq">Are you a student or a parent?</p>
-    <div class="role"><button class="btn sec sm" type="button" data-role="student">Student</button><button class="btn sec sm" type="button" data-role="parent">Parent</button></div>
-    <p class="small jn"></p>
-  </div>
-</template>
-
-<script src="js/config.js"></script>
-<script src="js/world.js"></script>
-<script src="js/world-model.js"></script>
-<script src="vendor/three.min.js"></script>
-<script src="js/world3d.js"></script>
-<script src="js/site.js"></script>
+<p class="drive-hint" role="status">Arrow keys move · Enter uses · Esc to stop</p>
+<!--@include joined-->
 </body>
 </html>

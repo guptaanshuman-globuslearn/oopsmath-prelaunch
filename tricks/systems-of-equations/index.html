@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<!--@include head-->
+<title>Systems of equations trick: subtract to cancel · {{brand.name}}</title>
+<meta name="description" content="Solve SAT® Math systems of linear equations in about 10 seconds: when a variable has the same coefficient in both equations, subtract them. With the long way and the Desmos route.">
+<meta property="og:title" content="Systems of equations trick: subtract to cancel · {{brand.name}}">
+<meta property="og:description" content="Solve SAT® Math systems of linear equations in about 10 seconds: when a variable has the same coefficient in both equations, subtract them. With the long way and the Desmos route.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Subtract to cancel: the 10-second systems trick","author":{"@type":"Person","name":"[Author name]"},"publisher":{"@type":"Organization","name":"{{brand.name}}"}}</script>
+<script type="module" src="/src/page.js"></script>
+</head>
+<body class="page">
+<!--@include nav-->
+<main id="main">
+<p class="crumbs"><a href="/">Home</a> / <a href="/tricks/">Tricks</a> / Systems of equations</p>
+<article>
+<p class="eyebrow">Algebra · Systems of two linear equations</p>
+<h1>Subtract to cancel: the 10-second systems trick</h1>
+<p class="lede">When one variable has the same coefficient in both equations, subtracting the equations removes it in one step. You often never need the other variable at all.</p>
+
+<h2>The question type</h2>
+<p>You get two linear equations and are asked for one variable, or for an expression such as <span class="tex" data-tex="x + y"></span>.</p>
+<div class="card tint"><span class="tex display" data-tex="\begin{aligned} 3x + 2y &amp;= 18 \\ x + 2y &amp;= 10 \end{aligned}"></span><p>What is the value of <span class="tex" data-tex="x"></span>?</p></div>
+
+<h2>The long way (about 60 seconds)</h2>
+<ol><li>From the second equation, <span class="tex" data-tex="x = 10 - 2y"></span>.</li><li>Substitute: <span class="tex" data-tex="3(10 - 2y) + 2y = 18"></span>, so <span class="tex" data-tex="y = 3"></span>.</li><li>Back-substitute: <span class="tex" data-tex="x = 4"></span>.</li></ol>
+
+<h2>The trick (about 10 seconds)</h2>
+<ol><li>Spot the match: both equations have <span class="tex" data-tex="+2y"></span>.</li><li><mark>Subtract: <span class="tex" data-tex="(3x + 2y) - (x + 2y) = 18 - 10"></span>, so <span class="tex" data-tex="2x = 8"></span>.</mark></li><li><span class="tex" data-tex="x = 4"></span>.</li></ol>
+<p><b>Why it works:</b> subtracting equal things from equal things keeps the equation true, and identical terms cancel.</p>
+
+<h2>The Desmos route (about 20 seconds)</h2>
+<p>Type both equations into Desmos and tap where the lines cross: <span class="tex" data-tex="(4, 3)"></span>. Read off <span class="tex" data-tex="x = 4"></span>.</p>
+
+<h2>Try one</h2>
+<div class="card"><span class="tex display" data-tex="\begin{aligned} 5a - 3b &amp;= 21 \\ 2a - 3b &amp;= 6 \end{aligned}"></span><p>What is the value of <span class="tex" data-tex="a"></span>?</p>
+<details><summary>Show the answer</summary><p>Both have <span class="tex" data-tex="-3b"></span>. Subtract: <span class="tex" data-tex="3a = 15"></span>, so <span class="tex" data-tex="a = 5"></span>.</p></details></div>
+<p class="small">Original questions written for this site, not official SAT® questions.</p>
+<p class="byline">Written by <b>[Author name]</b> · Checked by <b>[Math reviewer name, credentials]</b> · <span class="todo">Placeholder: add the real author and reviewer before publishing.</span></p>
+</article>
+<section class="card inverse" aria-labelledby="cta-h">
+  <h2 id="cta-h" style="margin-top:0">Get every trick at launch</h2>
+  <p>Join the waitlist. Share your link to move up the line.</p>
+  <!--@include waitlist-form-->
+</section>
+</main>
+<!--@include footer-->
+<!--@include joined-->
+</body>
+</html>

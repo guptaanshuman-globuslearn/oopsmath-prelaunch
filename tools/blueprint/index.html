@@ -48,12 +48,14 @@
     <nav class="chips" aria-label="Sections">
       <button type="button" data-goto="0">1 Hero</button>
       <button type="button" data-goto="1">2 Try a trick</button>
-      <button type="button" data-goto="2">3 Snap a question</button>
-      <button type="button" data-goto="3">4 Flow of learning</button>
-      <button type="button" data-goto="4">5 Builders</button>
-      <button type="button" data-goto="5">6 For parents</button>
-      <button type="button" data-goto="6">7 FAQ</button>
-      <button type="button" data-goto="7">8 Footer</button>
+      <button type="button" data-goto="2">3 Why tricks</button>
+      <button type="button" data-goto="3">4 Snap a question</button>
+      <button type="button" data-goto="4">5 How it works</button>
+      <button type="button" data-goto="5">6 Mistake book</button>
+      <button type="button" data-goto="6">7 For parents</button>
+      <button type="button" data-goto="7">8 Builders</button>
+      <button type="button" data-goto="8">9 FAQ</button>
+      <button type="button" data-goto="9">10 Footer</button>
     </nav>
 
     <section class="card" aria-live="polite">
@@ -204,9 +206,12 @@
  </div>
 </section>
 
-<script src="../js/world.js"></script>
-<script src="../js/world-model.js"></script>
-<script src="js/blueprint.js"></script>
-<script src="js/hero.js"></script>
+<!-- Dev-only tool (npm run dev, then /tools/blueprint/). Reads the same layout as the site. -->
+<script type="module">
+  import { WORLD } from "/src/world/layout.js";
+  import { buildModel } from "/src/world/model.js";
+  window.WORLD = WORLD; window.OpsWorldModel = { buildModel };
+  for (const src of ["js/blueprint.js", "js/hero.js"]) await new Promise((ok, fail) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = fail; document.body.appendChild(s); });
+</script>
 </body>
 </html>

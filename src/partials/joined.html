@@ -1,0 +1,24 @@
+<template id="joined-tpl">
+  <div class="joined" role="status" tabindex="-1">
+    <p class="jt"></p>
+    <p class="small jc"></p>
+    <div class="ref">
+      <code></code>
+      <div class="ref-btns">
+        <button class="btn sm" type="button" data-copy>Copy link</button>
+        <button class="btn sec sm" type="button" data-share hidden>Share</button>
+        <a class="btn sec sm" data-sms href="#">Text a friend</a>
+      </div>
+    </div>
+    <ol class="tiers" aria-label="Referral rewards"></ol>
+    <div class="profile">
+      <p class="jq">Are you a student or a parent? <span class="small">(optional)</span></p>
+      <div class="role"><button class="btn sec sm" type="button" data-role="student" aria-pressed="false">Student</button><button class="btn sec sm" type="button" data-role="parent" aria-pressed="false">Parent</button></div>
+      <div class="grad" hidden>
+        <p class="jq">Graduating class</p>
+        <div class="role" data-grad></div>
+      </div>
+    </div>
+    <p class="small jn"></p>
+  </div>
+</template>

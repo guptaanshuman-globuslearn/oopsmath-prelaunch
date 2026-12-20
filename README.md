@@ -1,83 +1,87 @@
-# OpsMath prelaunch website
+# OpsMath prelaunch site
 
-The whole site is one isometric 3D tile world. Each section is a zone, a road joins them, and a glossy ball rolls along the road as the visitor scrolls. All text is real HTML on top of the world, so the site reads, ranks and works without 3D.
+The prelaunch website for OpsMath, a trick-first SAT® Math prep platform. It's one long landing page set in an isometric 3D tile world. A character rolls between ten zones as you scroll, and you can tap objects in the world. Around it sit a few plain pages (tricks, parents, about, legal) and a referral waitlist backed by a small API.
 
-It's a plain static site: no build step, no framework, no server code. Any static host serves it as is.
+Product, research and brand sources: `docs/` (text copies of the three source documents).
 
-## Run it locally
+## Run it
+
+Needs Node 22.13 or later (it uses the built-in `node:sqlite`).
 
 ```
-cd opsmath-prelaunch
-python3 -m http.server 8080
+npm install
+npm run dev          # site on http://localhost:5173, API on :8787 (Vite proxies /api)
 ```
 
-Then open http://localhost:8080. (Opening index.html straight from the disk also works in most browsers.)
+- `npm test`: API tests (`node:test`, in-memory database)
+- `npm run build`: static site into `dist/`
+- `npm run preview`: build, then serve `dist/` and the API from one process on :8787, as in production
+- Dev extras:
+  - http://localhost:5173/tools/blueprint/ is the 2D blueprint of the world (not shipped).
+  - `?no3d` on any page forces the plain, no-WebGL version.
 
-## Host it
+In dev, signup emails are written to `.data/outbox/` instead of being sent. Open one to click the confirm link. The local database is `.data/opsmath.db` (SQLite). Copy `.env.example` to `.env` to change settings.
 
-Upload the folder as it is. Any of these work:
-
-- **AWS** (matches the product stack): an S3 bucket behind CloudFront, in a US region. Set `index.html` as the default root object.
-- **Netlify, Vercel or Cloudflare Pages:** drag the folder in, or point them at a Git repo with no build command and `/` as the output folder.
-- **GitHub Pages:** push the folder to a repo and turn on Pages.
-
-Before going live:
-
-1. Set the real domain in `js/config.js`, `robots.txt` and `sitemap.xml`.
-2. Connect the waitlist (below).
-3. Replace the placeholders: team names and photos in the Builders section, and the draft `privacy.html` and `terms.html`.
-4. Decide whether to keep `blueprint/` online; `robots.txt` already keeps it out of search.
-
-## Connect the waitlist
-
-Set `waitlistEndpoint` in `js/config.js` to a URL that saves signups. Until then the form says plainly that nothing was saved.
-
-The site sends `POST` with JSON `{ email, ref, source }`, and later `{ email, role }` when the visitor taps Student or Parent. It expects:
-
-- `200` or `201` with `{ position, referralCode }` for a new signup
-- `409` with `{ position, referralCode }` if the email is already on the list
-
-A small AWS Lambda with a database table, or any form service that returns JSON, fits. A visitor who arrives with `?ref=CODE` sends that code with their signup.
-
-## What's in the folder
+## How it fits together
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The site: eight sections, all content in HTML |
-| `css/site.css` | Site styles |
-| `js/config.js` | Name, domain, contact email, waitlist endpoint, disclaimer |
-| `js/world.js` | **The layout data**: zones, tiles, objects, stop tiles, the ball's moves. Edit this to change the world. |
-| `js/world-model.js` | Turns the layout into tiles, objects and roads; shared with the blueprint |
-| `js/world3d.js` | The 3D world: tiles, objects, the ball, camera and movement (three.js) |
-| `js/site.js` | Waitlist forms, scroll-to-road mapping, and each zone's interactions |
-| `vendor/three.min.js` | three.js r128, served from the site itself (MIT licence alongside) |
-| `privacy.html`, `terms.html` | Draft placeholders, marked as drafts |
-| `robots.txt`, `sitemap.xml`, `favicon.svg` | Search and browser basics |
-| `blueprint/` | The 2D blueprint: world map and the hero close-up |
-| `design/` | Brand tokens: `tokens.json`, `tokens.css`, `brand.config.ts` |
+| `index.html` | Home: 10 sections, one per world zone. All text is real HTML, so it reads, ranks and works without 3D. |
+| `tricks/`, `parents/`, `about/`, `privacy/`, `terms/`, `waitlist/*/`, `404.html` | Other pages. **A folder with an `index.html` is a page**: the build finds it, adds it to the sitemap (unless it's `noindex`) and gives it a canonical URL. |
+| `src/partials/` | Shared HTML (`head`, `nav`, `footer`, `waitlist-form`, ...), pulled in with `<!--@include name-->` |
+| `src/brand.js` | Name, tagline, contact, disclaimer, waitlist tiers: the one file a rename touches. `{{brand.*}}` in HTML fills from here. |
+| `design/tokens.css` | Design tokens (`--om-*`). Colours, type, spacing. **The 3D world reads its colours from these too.** |
+| `src/styles/site.css` | Site styles, built only from tokens |
+| `src/main.js`, `src/page.js` | Entry for home / for every other page |
+| `src/site/` | Waitlist forms, home-page interactions and scroll mapping, nav |
+| `src/world/` | The 3D world (three.js); see `docs/3d-world.md` |
+| `server/` | Waitlist API (Hono + SQLite), mailer, production static server |
+| `tools/blueprint/` | 2D blueprint of the world, dev only |
 
-## How the ball moves
+Math is written as `<span class="tex" data-tex="2x = 8"></span>` and rendered by KaTeX **at build time**, so equations are real, indexable text.
 
-- Page scroll maps to distance along the road; the camera follows the ball.
-- Each section is a stop. Scrolling within a section holds the ball there; between sections it rolls.
-- In a section, interactions move it: answer pads in Try a trick, the scanner in Snap a question, the loop in Flow of learning, pedestals in Builders, question cubes in FAQ, the console and the flag when someone joins.
-- When the visitor scrolls away mid-move, it rolls back the way it came, then carries on down the road.
-- Reduce motion: the ball and camera jump instead of rolling, and the intro doesn't play.
-- No WebGL: the world is skipped and the page is a plain, readable site.
+## Waitlist
 
-## Sections
+- **Form:** email only, plus a hidden honeypot field.
+- **Flow:**
+  1. `POST /api/waitlist` returns your place in line and a referral link, and sends a confirmation email.
+  2. The confirm link (`/api/waitlist/confirm`) marks the email confirmed and redirects to `/waitlist/confirmed/`. A referral only counts once the friend confirms.
+  3. On the thank-you panel, the visitor can tap student or parent and pick a grad year (`POST /api/waitlist/profile`, authorised by a one-time manage token).
+- **Rewards:** each confirmed referral moves you up 10 places (`REFERRAL_BOOST`). 1 / 3 / 5 referrals unlock the trick sheet, early access and a free month.
+- **Fraud rules:**
+  - disposable email domains are blocked
+  - a referral counts only after the friend confirms
+  - at most `MAX_REFERRALS_PER_IP` (3) credited per IP for each referrer
+  - self-referrals are ignored, including `+tag` and gmail-dot variants
+  - POSTs are rate limited
+  - IPs are stored only as an HMAC
+- **Data:** all SQL is in `server/db/index.js` behind async functions, with numbered migrations in `server/db/migrations/`. Moving to the production database (for example Postgres on RDS) means rewriting that one module; the service and routes don't change.
+- **Email:** `MAIL_PROVIDER=console` (dev, writes to the outbox) or `ses` (Amazon SES; run `npm i @aws-sdk/client-sesv2`, verify the domain and set `MAIL_FROM`). Only the day-0 welcome/confirm email exists so far. The research doc's sequence (week-1 progress, product update, deadline, launch access) is still to write.
 
-1. Hero: headline, Try a trick, waitlist
-2. Try a trick: one original question, 95-second timer, long way vs trick way
-3. Snap a question (marked "At launch")
-4. Flow of learning
-5. Builders (placeholders)
-6. For parents
-7. FAQ
-8. Footer: final waitlist, links, College Board disclaimer
+All settings are documented in `.env.example`.
+
+## Deploy
+
+The build is a static `dist/` plus one Node process for `/api`. Two ways to host it:
+
+**A. One container (simplest).** `Dockerfile` builds the site and runs `npm start`, which serves `dist/` (clean URLs, immutable cache on `/assets/`, 404 page) and the API on :8787.
+- Hosts: AWS App Runner or ECS/Fargate (a US region, matching the product stack), Fly.io or Render.
+- Required settings: `NODE_ENV=production`, `IP_HASH_SALT` (startup fails without it), `SITE_URL`, `VITE_SITE_URL` (at build time), and the mail settings.
+- Mount a volume at `/app/.data` while SQLite is the database.
+- Behind CloudFront + ALB, set `TRUST_PROXY=2`.
+
+**B. Split.** Upload `dist/` to S3 + CloudFront (or Netlify, Vercel, Cloudflare Pages) and run the API separately, routing `/api/*` to it on the same domain. Confirm and unsubscribe links redirect to relative paths, so the site and the API must share one origin.
+- Cache headers: `assets/*` → `public, max-age=31536000, immutable`, HTML → `no-cache`.
+
+**Before going live:**
+1. Clear the name and domain (the research flags OpMath), then set `VITE_SITE_URL`, `SITE_URL`, `MAIL_FROM` and `src/brand.js`.
+2. Add the real founders and reviewer (home Builders section, `/about/`, and the byline on each trick page).
+3. Replace the draft privacy policy and terms.
+4. Set up SES and a production database. The in-memory rate limiter needs a shared store once you run more than one instance.
 
 ## Defaults to confirm
 
-- Headline: "Every SAT® Math question type has a fastest way."
-- The ball has no name yet.
-- No waitlist count is shown; `showWaitlistCountFrom` in `js/config.js` is there for when one is wired up.
+- Headline: "Every SAT® Math question type has a fastest way. Learn it."
+- **"SAT®" in titles and meta descriptions:** College Board's guidelines bar SAT in meta tags; the research calls title tags a lawyer's decision. It's used descriptively for now.
+- No waitlist count is shown until 500 (`SHOW_COUNT_FROM`).
+- The character has no name yet.

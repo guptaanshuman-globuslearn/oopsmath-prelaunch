@@ -1,0 +1,488 @@
+OpsMath prelaunch research: website, US
+SEO and brand identity
+ Dec 19, 2026 · Anshuman Gupta
+
+
+Summary
+OpsMath should launch a one-page waitlist site with a working “try a trick” demo, a
+referral queue, and a small library of trick pages that start ranking before the product
+exists.
+
+ • Stand apart on method, not volume. Competitors sell question counts and practice
+    tests (UWorld, PrepScholar, Magoosh, Acely); Khan Academy and Bluebook make
+    official practice free. OpsMath’s edge is one fastest method per question type and a
+    mistake book organised by trick.
+ • Prelaunch site: email-only signup, a live trick demo as the lead magnet, a position-in-
+    line referral reward, real founders on the page, and a College Board disclaimer in the
+    footer.
+ • US SEO: a .com, en-US copy, one page per official SAT Math skill (20 skills), a Desmos
+    cluster, and a separate parent page. Google no longer supports country targeting in
+    Search Console, so the US signal comes from the domain, copy, prices and links.
+ • Two legal checks come before branding spend. “OpMath” is a US math tutoring
+    startup with an Education app, one letter from OpsMath. College Board’s rules bar
+    “SAT” in domains, handles and meta tags, and bar using its questions with generative
+    AI, which bears on Snap a question.
+ • Timing: the next US SAT weekend dates are March 6, May 1 and June 5, 2027, so a
+    waitlist live by February catches spring test takers.
+
+
+Competitor landscape
+Every major competitor sells volume (more questions, more tests, more videos); none is
+built around one fastest method per question type, which is the gap OpsMath can own.
+
+The Digital SAT Math section is 44 questions in two adaptive modules of 22, 70 minutes in
+total, with the Desmos calculator available throughout (PrepScholar). That is about 95
+seconds per question, which is the strongest argument for a trick-first product.
+
+
+
+
+                                                                                           1 / 11
+ Product                Price (USD)            What it sells            Where OpsMath
+                                                                        differs
+
+ College Board          Free                   Official full-length     Official but generic;
+ Bluebook and Khan                             practice tests, Khan     teaches content, not
+ Academy                                       Academy’s free           the fastest method
+                                               Official SAT Prep, an    per question type
+                                               official question bank
+
+ PrepScholar            $397 self-paced,       Diagnostic, 90+ skill    Broad course;
+                        $895 to $1,695 live,   lessons, 4,100+          OpsMath can be
+                        $1,195 to $4,795       questions, 160-point     narrower, faster and
+                        tutoring               guarantee                cheaper
+
+ Magoosh                $129, or $399 with     200+ videos, 1,750+      Closest on price; no
+                        classes                questions, analytics     trick-level mistake
+                                               by question type,        loop
+                                               100-point guarantee
+
+ UWorld                 Question bank          Question bank with       Explanations, not
+                        from $99, course       illustrated              methods; OpsMath
+                        from $299              explanations, quiz       ties every answer to a
+                                               builder                  named trick
+
+ Acely                  Not listed on the      30 adaptive tests, AI    Most similar
+                        page                   tutor, about 9,000       marketing (free
+                                               questions, free          Desmos guide,
+                                               Desmos cheat sheet,      referral); still volume-
+                                               $50 two-sided            led
+                                               referral
+
+ Desmos “hack”          Low-cost courses       Calculator shortcuts     Proves demand for
+ creators (Udemy,       and free posts                                  “tricks”; OpsMath
+ PrepPros,                                                              adds practice, mocks
+ PrepMaven)                                                             and a mistake book
+                                                                        on top
+
+
+Prices come from vendor comparison pages read on 2026-12-19 and change often.
+
+Positioning to own: “the fastest reliable method for every SAT Math question type, and a
+mistake book that fixes you trick by trick.” The free official resources set the floor, so
+OpsMath’s free demo has to show something Khan Academy does not: the same question
+solved the long way and the trick way, side by side.
+
+
+
+
+                                                                                               2 / 11
+Prelaunch website
+The prelaunch site should be one long landing page that lets a visitor try a trick in under a
+minute, then join a referral waitlist with only an email address.
+
+
+Page structure, top to bottom
+ 1. Hero: one headline on the outcome and who it is for, one line under it, one email field.
+    Example headline: “Every SAT® Math question type has a fastest way. Learn it.” Show
+    the waitlist count once it passes about 500 (KickoffLabs).
+ 2. Try a trick (the lead magnet): one original question, a 95-second timer, then the long
+    way and the trick way side by side, including the Desmos route. Gate a second trick or
+    a short “Trick sheet” PDF behind the email field. Acely uses a free Desmos cheat sheet
+    the same way (Acely).
+ 3. Snap a question preview: a short screen recording or a sandbox with OpsMath’s own
+    sample questions, labelled “coming at launch”. Keep official College Board questions
+    out of the demo (see Brand identity).
+ 4. How it works: the four parts as one loop: learn the trick, practise it, every mistake
+    saved to the mistake book, remedial practice until it sticks.
+ 5. Why tricks work on the SAT: the SAT scores only the final answer, and the section
+    allows about 95 seconds per question.
+ 6. Who is building it: real names, photos, math or teaching background. This is both a
+    trust signal for parents and an E-E-A-T signal for Google.
+ 7. For parents: a short block or a separate page covering price range, privacy, age policy,
+    and what a week of use looks like.
+ 8. FAQ: launch date, price, “Is this affiliated with College Board?” (no), which devices,
+    data use.
+ 9. Footer: College Board trademark disclaimer, privacy policy, terms, contact email.
+
+
+Waitlist and referral
+ • Form: email only, first name at most; every extra field lowers signups (KickoffLabs).
+    Ask “student or parent?” and grad year on the thank-you page, as optional one-tap
+    buttons.
+ • Thank-you page: queue position, a personal referral link, one-tap copy and share
+    buttons for the platforms US teens use. Pew’s 2025 survey found roughly nine in ten
+    US teens use YouTube, and about six in ten use TikTok and Instagram (Pew Research).
+ • Reward: move up the line per referral, as Robinhood did to reach nearly 1 million
+    waitlist signups before launch (Viral Loops). Add product-tied tiers, for example 1
+    referral unlocks the Trick sheet, 3 unlock early access, 5 unlock a free month. Rewards
+
+
+
+                                                                                             3 / 11
+    must cost little at scale.
+ • Fraud rules: block disposable email domains, require email confirmation before a
+    referral counts, cap referrals per IP.
+ • Emails: welcome with referral link on day 0, progress around week 1, a real product
+    update in weeks 2 to 3, a deadline message in weeks 4 to 6, then access instructions
+    at launch (KickoffLabs).
+ • Targets: 20 to 40% of visitors signing up is strong and under 10% means the copy or
+    offer is weak; 15 to 20% of signups referring at least one person is healthy
+    (KickoffLabs).
+ • Launch in batches by queue position, which also lets the team test with a small first
+    group.
+
+
+Build choice
+Since the stack is already Next.js on AWS, a hand-built waitlist (a Next.js route handler, a
+SQL table for signups and referrals, Amazon SES for email) is cheap and keeps the data in-
+house. KickoffLabs, Viral Loops or LaunchList are faster to set up if time is tighter than
+money.
+
+
+Social proof before launch
+Use only real proof: the live waitlist count, quotes from named beta testers or tutors who
+tried the demo, and the founders’ own credentials. Invented testimonials or user counts
+would break trust with parents and break Google’s guidance on deceptive authorship
+(Google Search Central).
+
+
+US SEO
+The fastest organic win is one human-written page per official SAT Math skill, each built
+around its trick, published months before the app so the domain is already trusted at
+launch.
+
+
+Keyword clusters and intent
+Search volumes were not available from here, so the clusters below are ranked by fit with
+OpsMath. Check volumes in Google Keyword Planner with the location set to the United
+States before committing.
+
+
+
+
+                                                                                            4 / 11
+ Cluster        Example searches       Who          Page type             Prelaunch
+                                       searches                           priority
+
+ Question       “SAT systems of        Students     One trick page per    High
+ type           equations trick”,                   skill
+                “SAT circle equation
+                questions”, “SAT
+                percent problems”
+
+ Desmos         “Desmos SAT tricks”,   Students     Desmos guide hub      High, but
+                “how to use Desmos                  plus a page per       crowded
+                on SAT math”                        technique
+
+ Score goal     “SAT math 700 to       Students     Guides that route     Medium
+                800”, “hardest SAT                  into trick pages
+                math questions”
+
+ Parent         “best SAT prep for     Parents      Parents page,         Medium
+ evaluation     my child”, “is SAT                  honest comparison
+                prep worth it”, “SAT                guide
+                tutor cost”
+
+ Snap and       “SAT math question     Students     Snap a question       At launch
+ solve          solver”, “photo math                landing page
+                SAT”
+
+ Format         “digital SAT math      Both         One explainer         Low (College
+ facts          format”, “how many                                        Board and big
+                questions on SAT                                          sites own it)
+                math”
+
+
+The question-type cluster maps directly onto College Board’s skill list, which has 20
+testing points across four domains, from linear equations in one variable to circles
+(College Board). Algebra and Advanced Math are about 13 to 15 questions each out of 44,
+so their trick pages come first (PrepScholar).
+
+Students and parents search differently. This is an inference, not measured data:
+students search at the level of one stuck question, a Desmos move or a target score, often
+on YouTube and TikTok first. Parents search to evaluate: cost, “worth it”, “best”, safety and
+results. Give students trick pages and short videos; give parents one calm, specific page
+and a comparison guide.
+
+
+Prelaunch content plan
+ 1. Home page (the landing page above).
+
+
+
+
+                                                                                          5 / 11
+ 2. Trick hub at /tricks with 10 to 20 trick pages to start: Algebra and Advanced Math first.
+    Each page holds the question type, the slow method, the trick, the Desmos route, one
+    original practice question, and a waitlist call to action.
+ 3. Desmos guide hub with three to five technique pages.
+ 4. A parents page and an about page with real founder bios.
+ 5. A blog only once trick pages exist; one useful post a week beats a burst of AI-written
+    posts.
+
+Google treats large volumes of AI text with no human review as low effort, and scaled
+content made to manipulate rankings breaks its spam policies. It also asks for accurate
+bylines that link to the author’s background (Google Search Central). AI can draft trick
+pages, but a named math author should check and sign each one.
+
+
+Technical SEO in Next.js
+ • Statically render trick and guide pages (SSG or ISR) so content is in the first HTML
+    response.
+ • Use the Metadata API: a static metadata object or generateMetadata per page, plus
+    sitemap.ts , robots.ts and opengraph-image files (Next.js docs).
+ • Set a canonical URL on every page and one host (www or not) with redirects from the
+    other.
+ • Add Organization and Article JSON-LD; keep rendering math with KaTeX or MathJax
+    as real text, not images.
+ • Keep the site indexable during prelaunch. Do not put a site-wide noindex on the
+    waitlist site; that wastes the months the domain could be earning trust.
+ • Watch Core Web Vitals on mobile; most students will arrive on phones.
+
+Targeting the US from an Indian team
+ • Domain: a .com (a generic TLD). Google’s international guidance treats country-code
+    domains as the strongest country signal, so avoid .in for the US product (Google
+    Search Central).
+ • No country setting to rely on. Search Console’s International Targeting report is
+    deprecated and country targeting is no longer supported; Google still uses hreflang
+    (Google Search Console Help).
+ • hreflang: not needed while there is one en-US version. Add en-US and en-IN hreflang
+    only if an Indian version is built later.
+ • US signals in the content: American spelling, prices in USD, US grade words (junior,
+    senior, 11th grade), US date format, US test dates, a US-facing contact.
+
+
+
+
+                                                                                           6 / 11
+ • Hosting: server location is a weak signal and CDNs blur it (Google Search Central).
+    Host in a US AWS region behind CloudFront for speed. Never auto-redirect visitors by
+    IP; Googlebot usually crawls from the US.
+ • Set-up: verify a Domain property in Google Search Console, submit the sitemap, and
+    add Bing Webmaster Tools.
+
+
+Early links and E-E-A-T
+ • Linkable free tools: the trick sheet, a Desmos guide, and later a free “Snap a question”
+    daily limit.
+ • Video first for students: one short per trick on YouTube Shorts, TikTok and Instagram,
+    each linking to its trick page.
+ • Communities: answer questions in r/Sat and SAT Discord servers as a named founder,
+    with disclosure, and link only when the page truly answers the question.
+ • Educator outreach: school counselors, math teachers and free-resource lists that link
+    to useful tools.
+ • Expert quotes: offer the founders as SAT Math sources on journalist request
+    platforms such as Qwoted.
+
+
+College Board rules that limit SEO
+College Board’s trademark guidelines say not to use or register SAT, in whole or in part, in
+company names, taglines, social media pages, domain names, web addresses or meta
+tags. They also bar third parties from using College Board marks in search ads such as
+Google Ads, and require a disclaimer at the bottom of every page that shows a mark
+(College Board). Many large prep sites still put “SAT” in page titles, so how strictly to treat
+title tags is a call for a lawyer. Safe defaults: keep SAT out of the brand, domain and
+handles; write “SAT®” descriptively in page copy; put the footer disclaimer on every page;
+do not bid on SAT terms in ads.
+
+
+Brand identity
+OpsMath should brand itself as the fast, precise coach for SAT Math, and clear the name
+legally before paying for a logo.
+
+
+Positioning
+For US high school students who want a higher SAT Math score in less time, OpsMath is
+trick-first SAT Math prep that teaches the fastest reliable method for every question type
+and fixes mistakes trick by trick. Unlike question banks and general courses, every
+question, mock and mistake is tied to a named trick.
+
+
+
+                                                                                            7 / 11
+Three pillars carry this into every page:
+
+ • Speed: about 95 seconds per question, so method beats effort.
+ • Method: the trick is the unit of learning, practice and review.
+ • Proof: the mistake book shows a trick moving from “missed” to “fixed”.
+Handle the word “tricks” with care. Students search for tricks and hacks, but parents and
+teachers can hear “tricks” as shortcuts without understanding. Pair it with “fastest
+reliable method” and show why each trick works.
+
+
+Name check: OpsMath
+ • Meaning in US English: “ops” reads as operations, as in special ops or DevOps, which
+    suits a precise, mission-like brand and also echoes math operations.
+ • Sound: “ops” sounds like “opps”, US slang for opponents or enemies (Merriam-
+    Webster). The risk is mild jokes, not a blocker.
+ • Closest conflict: OpMath (Operation Math), a for-profit Bay Area startup offering
+    math tutoring and 8th to 12th grade specialty classes, with an iPad app in the App
+    Store’s Education category (App Store). It is one letter away, in the same field and
+    country, so it is the main trademark and confusion risk.
+ • Other near names: Math-Ops, a Canadian math board game for ages 9 to 11, and
+    “Math:Ops”, a beta app on Beta Family.
+ • Still to check (not checkable from here): availability of opsmath.com and fallbacks
+    such as getopsmath.com or opsmath.ai; the @opsmath handle on TikTok, Instagram,
+    YouTube and X; and a US trademark search at tmsearch.uspto.gov in software (class
+    9), education services (class 41) and online software services (class 42).
+
+A short clearance opinion from a US trademark attorney is worth getting before the logo,
+the domain purchase and any printed material.
+
+
+Voice and tone
+One voice, two registers: a sharp coach for students, a calm expert for parents.
+
+
+ Moment         To students                              To parents
+
+ Hero           “Every SAT® Math question type has       “A focused SAT® Math plan that
+                a fastest way. Learn it.”                shows where your teen loses points,
+                                                         and fixes it.”
+
+ Wrong          “Missed it. Here’s the trick that gets   “Every mistake is saved with the
+ answer         it in 40 seconds.”                       method that solves it, so practice
+                                                         targets real gaps.”
+
+
+
+
+                                                                                              8 / 11
+ Moment         To students                            To parents
+
+ Call to        “Get the trick sheet”                  “See how it works”
+ action
+
+
+Rules: short sentences, plain math words, no forced slang, no fear-based score talk, and
+never promise a score you cannot back with data.
+
+
+Visual identity basics
+ • Logo: start with a wordmark that reads at favicon size (16 px) and in a social avatar
+    circle; a simple monogram can follow.
+ • Colour: one strong primary, one accent reserved for “the trick” highlight in lessons,
+    and neutrals. Meet WCAG AA contrast (4.5:1 for body text) and never use red and
+    green alone for right and wrong.
+ • Type: one clean sans-serif for UI and marketing, with tabular numerals; KaTeX or
+    MathJax for math so equations stay crisp and indexable.
+ • Distance from College Board: avoid its blues, layouts and logo styles, since its
+    guidelines bar implying affiliation (College Board).
+
+
+Trust signals for US parents
+ • Real founders and math reviewers with photos and credentials on the about page.
+ • Prices in USD, shown before signup, with a clear refund policy.
+ • A plain-language privacy policy: what is collected, no selling data, no ads.
+ • An age policy. The amended COPPA Rule, with compliance due April 22, 2026, covers
+    services directed to children under 13 and adds separate parental consent for sharing
+    data with third parties, including for AI training (Latham & Watkins). The simplest
+    route is to state the service is for students 13 and older and screen age at sign-up.
+ • The College Board disclaimer on every page: “SAT® is a trademark registered by the
+    College Board, which is not affiliated with, and does not endorse, this website.”
+ • Only real reviews and results, with the date and the person’s consent.
+
+College Board content and Snap a question
+College Board states that it does not permit its copyrighted content, including practice
+test questions, to be used with generative AI, and that no AI system may be trained on its
+content (College Board). Students will photograph Bluebook and Khan Academy
+questions. Get legal advice on how Snap a question handles that, use only original
+questions in all marketing and demos, and do not advertise “snap your Bluebook
+question”.
+
+
+
+                                                                                           9 / 11
+Prelaunch checklist
+The legal and name checks come first because every later step (domain, logo, handles,
+copy) depends on them; the waitlist should be live by February 2027, ahead of the March
+6 SAT (College Board).
+
+
+1. Clear the name and the rules (first two weeks)
+   Search tmsearch.uspto.gov for OpsMath and close variants in classes 9, 41 and 42
+   Get a US trademark attorney’s view on the OpMath conflict before spending on
+   branding
+   Check opsmath.com availability and two fallbacks; check @opsmath on TikTok,
+   Instagram, YouTube and X
+   Ask the attorney about College Board rules: SAT in title tags, and Snap a question with
+   official questions
+   Decide the age policy (13 and older) and draft a plain-language privacy policy
+
+
+2. Build the prelaunch site (weeks 3 to 6)
+   Write the positioning statement and the student and parent hero lines
+   Design a wordmark, a primary and accent colour, and the type pair
+   Build the landing page in Next.js with an email-only form and the College Board footer
+   disclaimer
+   Build the “try a trick” demo with one original question and the side-by-side solution
+   Build the referral waitlist: queue position, referral link, email confirmation, fraud rules
+   Write the five-email waitlist sequence
+   Add the about page with real founder bios, and the parents page
+
+
+3. Set up SEO (alongside the build)
+   Validate keyword clusters in Google Keyword Planner with the location set to the
+   United States
+   Publish the first 10 trick pages, Algebra and Advanced Math first, each with a named
+   reviewer
+   Add the Metadata API, sitemap.ts, robots.ts, canonical URLs and Organization JSON-
+   LD
+   Host in a US AWS region behind CloudFront
+   Verify the domain in Google Search Console and Bing Webmaster Tools and submit
+   the sitemap
+
+
+
+
+                                                                                           10 / 11
+4. Grow the list (from launch of the site to product launch)
+   Post one short trick video a week on YouTube Shorts, TikTok and Instagram, each
+   linking to its trick page
+   Answer SAT Math questions in r/Sat and SAT Discord servers as a named founder
+   Contact 20 school counselors or math teachers with the free trick sheet
+   Track signup rate (target 20%+) and referral rate (target 15%+) weekly
+   Invite the first batch of the queue as beta testers and collect real quotes with consent
+
+
+Sources
+All pages below were opened on 2026-12-19. Prices and competitor features come from
+vendor or reviewer pages and should be rechecked before use.
+
+ • College Board: trademark guidelines
+ • College Board: SAT Math content domains and skills
+ • College Board: SAT test dates and deadlines
+ • College Board: Bluebook practice tests
+ • PrepScholar: digital SAT format
+ • PrepScholar: Magoosh vs PrepScholar
+ • Larry Learns: UWorld SAT prices
+ • Acely: Desmos cheat sheet
+ • Google Search Central: managing multi-regional sites
+ • Google Search Console Help: International Targeting report deprecated
+ • Google Search Central: helpful, people-first content
+ • Next.js: metadata and OG images
+ • KickoffLabs: prelaunch waitlist guide
+ • Viral Loops: how Robinhood got 1 million users
+ • Pew Research Center: Teens, social media and AI chatbots 2025
+ • Latham & Watkins: FTC updates to the COPPA Rule
+ • Merriam-Webster: opps
+ • OpMath: about and OpMath on the App Store
+ • Math-Ops
+ • USPTO: trademark search
+
+
+
+
+                                                                                       11 / 11
+

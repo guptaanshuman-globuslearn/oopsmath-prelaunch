@@ -1,0 +1,573 @@
+OpsMath brand kit and design system
+ Dec 20, 2026 · Anshuman Gupta
+
+
+
+Summary
+OpsMath should look like a precise, fast coach: deep ink and electric violet for the brand,
+and a lime highlighter reserved for one thing only, the trick.
+
+ • Why violet and lime: blue is crowded in SAT prep (College Board, Acely and a reading
+    of Magoosh’s palette all lean blue), so a violet primary keeps OpsMath clear of College
+    Board and of rivals. Lime works like a highlighter pen on a worksheet, which makes
+    “the trick” visible on every screen.
+ • Type: Archivo in its wide cut for headlines (it reads fast and athletic), Inter for
+    everything else (with tabular numbers for timers and scores), KaTeX for math. All free
+    under the SIL Open Font License and ready in Next.js.
+ • Design system: tokens in the W3C design-token format (stable since October 2025),
+    three layers (primitive, semantic, component), WCAG 2.2 AA built in, and about a
+    dozen components that cover the landing page and the first app screens.
+ • Name stays swappable: the name, wordmark, domain and tagline live in one config
+    file and one Wordmark component, so a rename after the trademark check is a one-
+    file change.
+ • Landing page: one long, mobile-first page with an email-only waitlist, a live “try a
+    trick” demo, and the College Board disclaimer in the footer. A review version is
+    published alongside this doc.
+
+The name check from the prelaunch research is still open (OpMath, a Bay Area math
+tutoring startup, is one letter away). Nothing here is printed or registered, so a rename
+costs little.
+
+
+
+Research
+The learning brands that stand out own one color and one visual idea; SAT prep mostly
+looks the same, blue and generic, which leaves room for a sharper look.
+
+
+
+
+                                                                                            1 / 13
+How learning and test-prep brands look
+
+ Brand        Colors                 Type              Visual idea          Source
+
+ Brilliant    Near-black canvas,     Custom Inter-     Dark, geometric,     Web Design Hot
+              coral as the only UI   like sans, mono   “respects your       (third-party
+              color                  for formulas      intelligence”        catalog)
+
+ Duolingo     Signature green,       Custom            Mascot, rounded      Creative Bloq
+              kept through the       Feather Bold,     shapes, play
+              redesign               drawn from
+                                     the owl
+
+ Khan         Full hue ramp;         Not checked       Calm, school-like;   Khan Academy
+ Academy      “brand” color                            token system         blog
+              renamed                                  rebuilt in 2025
+              “instructive”
+
+ Acely        Blue #3367D1, navy     DM Sans, Lora     Clean SaaS look      Brandfetch
+              #002657, light
+              green #C7FFB2
+
+ Magoosh      Blue and gold          Rounded sans      Friendly, study-     Made Good
+              (unofficial reading)                     desk                 Designs
+                                                                            (unofficial)
+
+
+Two of these are third-party readings of the sites, not official brand guides. I could not
+open College Board, Khan Academy, PrepScholar or UWorld pages directly from here, so
+their exact colors are not checked. The earlier research already advises keeping clear of
+College Board’s blues and layouts, since its trademark rules bar implying affiliation.
+
+What this means for OpsMath: take Brilliant’s discipline (one brand color, one accent with
+a single job) without its dark-by-default look, and stay out of blue.
+
+
+UX patterns that fit US students and parents
+ • Mobile only, not just mobile first: many Gen Z users browse almost only on phones.
+    Keep sentences under 20 words and paragraphs under 50, and put the key point first
+    (Smashing Magazine).
+ • Simple beats clever: US high school students in an ISTE+ASCD study asked first for
+    tools that are easy to navigate and look clean. They liked game features only when
+    tied to learning, and used laptops for work and phones for quick checks (EdSurge). So
+    the landing page must work on a phone, and the app should be web-first across
+    devices.
+
+
+
+
+                                                                                            2 / 13
+ • Real people and real proof: Gen Z responds to honest photos, verified reviews and
+    peer recommendations, and is the generation most likely to refer a product (Smashing
+    Magazine). This backs the referral waitlist.
+ • Short, single-column forms: a CXL study found a single-column form was finished
+    about 15 seconds faster than a multi-column one; extra fields are a known cause of
+    drop-off; validate a field only after the person leaves it (CXL).
+ • Dark and light modes, reduced motion, keyboard access as defaults rather than
+    settings (Smashing Magazine).
+
+
+Accessibility baseline: WCAG 2.2 AA
+WCAG 2.2 added rules that change component design (W3C):
+
+ • Target Size (2.5.8): every tap target at least 24 by 24 CSS pixels. OpsMath uses 44 px
+    for buttons and answer choices, since most visitors are on phones.
+ • Focus Not Obscured (2.4.11): a sticky header must never fully hide a focused field, so
+    the page reserves scroll padding under the header.
+ • Focus Appearance (2.4.13, AAA but cheap): a focus ring at least 2 px thick with 3:1
+    contrast.
+ • Accessible Authentication (3.3.8): no puzzle or memory test at sign-in; email links or
+    codes are fine.
+
+
+Design-system practice
+ • A stable token format exists: the W3C Design Tokens Community Group published
+    its first stable spec (2025.10) in October 2025. Tokens use $value and $type keys,
+    aliases like {color.violet.600}, and are read by Style Dictionary, Tokens Studio, Terrazzo,
+    Figma and Penpot (W3C, spec).
+ • Name tokens by job, not by color: Khan Academy rebuilt its colors into a full primitive
+    palette plus semantic tokens named Domain, Layer, Context, Intensity (for example a
+    strong success foreground), with contrast rules tested early. It also renamed “brand”
+    to “instructive” (Khan Academy blog). OpsMath follows the same idea at a smaller
+    scale.
+
+
+Brand kit
+One idea runs through every asset: the trick is highlighted, everything else stays quiet
+and precise.
+
+
+
+
+                                                                                            3 / 13
+Positioning and voice
+ • Line: “Every SAT® Math question type has a fastest way. Learn it.” (from the prelaunch
+    research; SAT stays out of the name, domain and handles).
+ • Personality: precise, quick, a little bold. A coach at the whiteboard, not a cram school.
+    On the prelaunch site that coach is a small 3D character (see Prelaunch site: 3D
+    world).
+ • Two registers: sharp and brief for students (“Missed it. Here’s the trick that gets it in
+    40 seconds.”), calm and specific for parents (“Every mistake is saved with the method
+    that solves it.”).
+ • Rules: sentences under 20 words, plain math words, no fear-based score talk, no
+    score promises without data, and always pair “trick” with “fastest reliable method” so
+    parents and teachers read it as method, not a hack.
+
+
+Logo
+ • Wordmark first: “OpsMath” set in Archivo ExtraBold (800) at a wide width (118%)
+    with tight tracking (−1%), ink on light, white on dark. Lowercase “math” is not used;
+    the capital M marks the two halves.
+ • Monogram: a ring (a stopwatch face) with a lime tick inside it, for the favicon, app icon
+    and social avatars. It must read at 16 px, so the tick is one thick stroke and there is no
+    text inside.
+ • Clear space: the height of the capital O on every side. Minimum width 72 px for the
+    wordmark.
+ • Swappable: until the name is cleared, the wordmark is live text, not an outlined file,
+    and the monogram carries no letters. A rename changes one config value and keeps
+    the monogram.
+
+
+Color
+One brand color, one accent with a single job, and quiet neutrals. Contrast ratios below are
+measured against the background named in the last column.
+
+
+ Name         Hex          Job                               Contrast
+
+ Ink 950      #0F1020      Text, dark sections               18.0:1 on Paper
+
+ Ink 600      #5C6075      Secondary text                    5.9:1 on Paper
+
+ Ink 400      #8C8FA3      Input borders, icons              3.1:1 on Paper (meets 3:1 for
+                                                             controls)
+
+ Ink 100      #E4E4EC      Dividers, card borders            Decorative only
+
+
+
+                                                                                             4 / 13
+ Name          Hex         Job                                 Contrast
+
+ Paper         #FAFAF7     Page background                     Base
+
+ Violet 600    #5B3DF5     Brand, primary buttons, links       6.1:1 white text on it
+
+ Violet 700    #4A2FD6     Hover and pressed                   7.9:1 on white
+
+ Violet 300    #A898FF     Links and accents on dark           7.7:1 on Ink 950
+
+ Violet 50     #F1EEFF     Tinted panels                       Base for violet text, 5.4:1
+
+ Lime 300      #D4F55A     The trick highlight only            15.3:1 with Ink text on it
+
+ Green         #1A7346     Correct answer, with a check        5.3:1 on its tint #E7F6EE
+ 700                       icon
+
+ Red 700       #C2362B     Wrong answer, with a cross          4.8:1 on its tint #FDECEA
+                           icon
+
+ Amber         #8F4C05     Timer running low, warnings         6.0:1 on its tint #FFF4E5
+ 800
+
+
+ • Lime is never text on white. It is a background behind Ink text, a tick, or an underline,
+   the way a highlighter marks a worksheet.
+ • Never color alone for right and wrong: always an icon and a word too, for color-blind
+   students.
+ • Dark sections: Ink 950 background, white text, Violet 300 for links. Violet 600 on Ink
+   only measures 3.1:1, so it is for large shapes, not text.
+
+
+Type
+
+ Role                 Font        Settings
+
+ Headlines            Archivo     700 to 800, width 112 to 125%, tracking −1%
+
+ Body and interface   Inter       400, 500, 600; tabular numbers (tnum) for timers,
+                                  scores, queue numbers; slashed zero optional
+
+ Math                 KaTeX       Rendered as real text so it stays crisp and
+                                  searchable
+
+
+Bricolage Grotesque was the first pick, but it now shows up on many startup and AI-made
+sites, so it would make OpsMath look templated. Archivo’s width axis (62 to 125%) gives a
+wide, speedy headline that few test-prep brands use. Both fonts are free under the SIL
+
+
+
+
+                                                                                             5 / 13
+Open Font License 1.1 and load through next/font in Next.js. Type scale, in px: 12, 14, 16, 18,
+20, 24, 30, 38, 48, 60, 76. Body is 16 on mobile and 18 on desktop, line height 1.5; headlines
+use 1.05 to 1.15.
+
+
+Imagery and motion
+ • Pictures: real founders and real students (with consent), photographed plainly. No
+    stock “happy students” and no invented testimonials.
+ • Graphics: worksheet grid lines, a highlighter mark behind the key step, a stopwatch
+    ring. Flat in print and social posts; the prelaunch site turns the same shapes into soft
+    3D objects.
+ • Motion: 150 ms for small changes, 250 ms for panels, ease-out. The highlighter sweeps
+    across the trick step once. Everything respects “reduce motion”.
+
+
+Quick-reference brand kit
+
+ Item,Value
+ Name (swappable),OpsMath
+ Tagline,Every SAT® Math question type has a fastest way.
+ Primary,#5B3DF5
+ Accent (trick only),#D4F55A
+ Text,#0F1020
+ Background,#FAFAF7
+ Headline font,Archivo 800 at 118% width
+ Body font,Inter 400/600
+ Math,KaTeX
+ Disclaimer,SAT® is a trademark registered by the College Board which is not
+ affiliated with and does not endorse this website.
+
+
+
+
+Design system
+The system is small on purpose: three token layers and twelve components cover the
+landing page and the first app screens, and the token files are already written.
+
+
+Token layers
+ 1. Primitive: raw values with no meaning, such as violet 600 or ink 950.
+ 2. Semantic: the job a value does, such as brand, fg muted, trick bg, feedback correct.
+    Components only ever use these.
+ 3. Component: a few named slots, such as the primary button’s background or an
+    answer choice’s wrong state, pointing at semantic tokens.
+
+
+
+
+                                                                                             6 / 13
+A dark theme later only remaps the semantic layer. The files are in the project folder
+under opsmath/design-system: tokens.json (W3C format 2025.10, readable by Style
+Dictionary, Terrazzo, Tokens Studio and Figma), tokens.css (the same values as CSS
+variables prefixed --om-), and brand.config.ts (name, domain, tagline, disclaimer).
+
+
+Spacing, shape and layout
+ • Space: a 4 px base: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128.
+ • Radius: 8 for chips and inputs inside cards, 12 for buttons and inputs, 20 for cards, full
+    pill for badges.
+ • Width: 1120 px for page content, 680 px for reading and question text.
+ • Grid: one column on phones, 12 columns from 960 px. Sections are 64 px apart on
+    phones and 96 px on desktop.
+ • Elevation: borders first; one soft shadow for cards that float, one for menus.
+
+Components
+
+ Component        Variants               States                     Rule that matters
+
+ Button           Primary,               Default, hover, pressed,   44 px tall; one primary per
+                  secondary, ghost       focus, loading, disabled   screen
+
+ Text input       Email, text            Empty, focus, filled,      Label above, error under it
+                                         invalid, disabled          in words, checked when
+                                                                    the person leaves the field
+
+ Waitlist form    Hero, inline, footer   Idle, sending, joined,     Email only; the button
+                                         already on list, error     says what happens (“Join
+                                                                    the waitlist”)
+
+ Answer           A to D, grid-in        Default, selected,         Letter plus text; correct
+ choice           field                  correct, wrong, disabled   and wrong always add an
+                                                                    icon and a word
+
+ Trick card       Long way vs trick      Collapsed, revealed        Signature component:
+                  way                                               lime highlight sweeps the
+                                                                    key step once
+
+ Timer chip       Countdown,             Running, low (under 20     Tabular numbers so digits
+                  elapsed                s), done                   do not jump; announced
+                                                                    politely to screen readers
+
+ Mistake row      Missed,                Default, hover             Status shown as text plus
+                  practising, fixed                                 icon, not color alone
+
+
+
+
+                                                                                                7 / 13
+ Component       Variants               States                     Rule that matters
+
+ Badge           Neutral, brand,        Static                     Pill shape, 12 px text
+                 trick, success
+
+ Card            Plain, tinted,         Default, hover (links      20 px radius, border
+                 inverse                only)                      before shadow
+
+ Nav bar         Landing, app           Top, scrolled              Sticky, 64 px; page sets
+                                                                   scroll padding so focus is
+                                                                   never hidden
+
+ Accordion       Single                 Closed, open               Real button with aria-
+ (FAQ)                                                             expanded; whole row
+                                                                   tappable
+
+ Footer          Landing                Static                     Holds the College Board
+                                                                   disclaimer, privacy, terms
+                                                                   and contact on every page
+
+
+
+Accessibility rules built into the system
+ • Text contrast at least 4.5:1, controls and icons at least 3:1 (all palette pairs above are
+   measured).
+ • Focus ring 2 px Violet 600 with a 2 px offset, on every interactive element.
+ • Tap targets 44 px, never under 24 px.
+ • Right and wrong use icon plus word plus color.
+ • Math rendered by KaTeX with its accessible output, never as images.
+ • Motion off under “reduce motion”; nothing auto-plays with sound.
+
+
+Landing page
+The OpsMath landing page review version uses this system end to end; its forms show the
+live behavior but save nothing yet.
+
+
+Sections, top to bottom
+ 1. Nav: monogram and wordmark, four anchor links, one “Join the waitlist” button. Sticky
+    at 64 px.
+ 2. Hero: headline with the lime highlighter on “fastest way”, one line on the 95-second
+    reality, email-only form, three trust chips (13 and older, any device, not affiliated with
+    College Board).
+
+
+
+
+                                                                                                8 / 13
+ 3. Try a trick (the hero picture): an original systems-of-equations question, a 95-second
+   clock that starts when the card is in view, four answer choices, then the long way and
+   the trick side by side with the key step highlighted.
+ 4. Why tricks: a dark band with three large numbers: 44 questions, 70 minutes, about 95
+    seconds each.
+ 5. How it works: four steps, with the mistake book in lime and Snap a question marked
+    “At launch”.
+ 6. Mistake book preview: three sample rows moving from missed to practising to fixed.
+ 7. For parents: price, privacy, targeted practice.
+ 8. Who’s building it: dashed placeholders for real founder and reviewer photos and bios.
+    No invented people.
+ 9. FAQ: launch, price, College Board, devices, email use, GMAT and GRE.
+10. Final call to action on a dark band, then the footer with the College Board disclaimer,
+    privacy, terms and contact.
+
+
+Waitlist form states
+
+ State                        What the visitor sees
+
+ Idle                         Label “Your email”, one field, “Join the waitlist”
+                              button, a no-spam line
+
+ Invalid                      Checked when they leave the field: “That email
+                              looks incomplete. Check for a typo.”
+
+ Empty submit                 “Enter your email to join.” and focus back in the
+                              field
+
+ Joined                       Place in line, a personal referral link with Copy, and
+                              a one-tap “Student or parent?” question
+
+ Already on the list, error   Not in the review version; the live build needs both
+                              messages
+
+
+
+Copy decisions
+ • Headline and sub-line come from the prelaunch research; “SAT®” appears in copy only,
+   never in the name, domain or handles.
+ • No waitlist count is shown until it passes about 500, as the earlier research advised.
+ • Launch date and price are “to be announced” in the FAQ, since neither is decided.
+
+
+
+
+                                                                                         9 / 13
+Prelaunch site: 3D world
+The prelaunch site is an isometric world of rounded tiles where an OpsMath character
+rolls to 3D objects that hold each part of the pitch; the same world and character carry
+over to the full landing page later. A working OpsMath prelaunch world is ready for review.
+
+
+The character
+ • Look: a glossy violet glass shell with white speckles that visibly rolls, around an
+    upright white core with an ink visor, two lime ring eyes and a slow lime orbit ring (the
+    stopwatch idea from the logo). The shell rolls; the face always looks where it is going.
+ • Original, not borrowed: the robot in the reference screenshot is someone’s Spline
+    hackathon entry, so OpsMath uses its own design in the same soft, glossy style.
+ • Name: still open. It should not depend on the OpsMath name, so a rename does not
+    touch the character.
+
+
+The world
+ • Tiles: a 7 by 7 grid of rounded square tiles with gaps, seen from an isometric angle so
+    each tile reads as a diamond, as in the line drawing reference. Three corner tiles are
+    left out so the edge feels hand-made.
+ • Stations: eight objects, one per part of the page: a trick card (Try a trick), a stopwatch
+    (Why tricks), rising steps (How it works), a book with a bookmark (Mistake book), a
+    question cube (Questions), a house (For parents), a camera marked “At launch” (Snap
+    a question) and a lime flag at the front (Join the waitlist).
+ • Interaction: tap a sign, an object or a tile and the character rolls there tile by tile, then
+    a panel opens with that part’s content. Arrow keys move it one tile; Enter opens the
+    station beside it.
+ • Color rule kept: lime marks only the trick card, the flag and the character’s eyes and
+    ring.
+
+
+Rules that keep it fast, findable and accessible
+ • Text stays real HTML. Every panel’s content also appears as plain sections under the
+    world, so search engines and screen readers get all of it.
+ • No 3D, no problem: if WebGL or the 3D library fails, the world hides and the headline,
+    form and sections still work.
+ • Reduce motion: the character moves instantly and idle animations stop.
+ • Signs are real buttons, placed over each object, so keyboard and screen-reader users
+    can reach every station.
+
+
+
+
+                                                                                             10 / 13
+ • Rendering pauses when the world is off screen or the tab is hidden; pixel ratio is
+    capped at 1.5 on phones, as a Codrops performance guide recommends capping it
+    (Codrops).
+ • Reserve the space: the world sits in a box with a fixed height, so the page does not
+    jump while it loads.
+
+
+Building it for real
+
+ Option                    Good for                         Watch out for
+
+ React Three Fiber         Full control, small bundle,      Character modelling happens
+ (three.js in React)       matches Next.js; the review      in Blender or similar
+                           page is already three.js
+
+ Spline                    Designing the character and      Its runtime was 1.9 MB, 544 KB
+                           world visually; exports to       with GZIP, in one test; simplify
+                           Next.js and React Three Fiber,   scenes and self-host (Envato
+                           with events and animation kept   Tuts+)
+                           in the Vanilla JS and React
+                           exports (Spline docs)
+
+
+A practical split: model the character in Spline or Blender, export it as a compressed glTF
+file, and run the world in React Three Fiber, so the page stays light on phones.
+
+
+Build handoff
+The review page is plain HTML on purpose, so its sections map one to one onto Next.js
+components; the token files drop straight into the app.
+
+
+Next.js route (recommended, matches the product stack)
+ 1. Copy tokens.css into app/globals.css, and map the --om- variables into Tailwind’s
+    theme if the team uses Tailwind.
+ 2. Load Archivo (with the width axis) and Inter through next/font/google, so the fonts
+    are self-hosted at build time.
+ 3. Put brand.config.ts in lib/ and read the name, domain, tagline and disclaimer from it
+    everywhere, including metadata and the Open Graph image.
+ 4. Build the twelve components from the table above, then the page sections in order.
+ 5. Replace the preview submit with a route handler that writes to a signups table, sends
+    the confirmation through Amazon SES, and returns the real place in line, as the
+    prelaunch research describes.
+
+
+
+
+                                                                                            11 / 13
+ 6. Render math with KaTeX in place of the review page’s plain-text equations.
+
+The source files are in the project folder: opsmath/landing/index.html, and
+opsmath/design-system with tokens.json, tokens.css and brand.config.ts.
+
+
+Canva route (if the page is designed there first)
+Set up a Canva brand kit with the six core colors (Ink 950, Ink 600, Paper, Violet 600, Violet
+300, Lime 300) and the two fonts, then lay out the ten sections above at 1440 px and 390
+px wide. Code still follows, so the tokens stay the source of truth.
+
+
+Swapping the name later
+ • Code: change brand.config.ts; the wordmark is live text.
+ • Logo: the monogram has no letters, so it survives a rename.
+ • Review page: the name sits in one constant at the top of its script.
+
+Still open
+ • Name and domain clearance (OpMath conflict, opsmath.com availability, handles).
+ • Real founder and reviewer photos and bios for the team section.
+ • Privacy policy and terms pages, and the age check at sign-up.
+ • Launch date and price, once decided.
+
+
+Sources
+Pages opened on 2026-12-20, plus the earlier OpsMath prelaunch research. Two brand
+readings are from third-party catalogs, marked as such.
+
+ • W3C: What’s new in WCAG 2.2
+ • W3C Design Tokens Community Group: first stable version
+ • Design Tokens Format Module 2025.10
+ • Khan Academy: how we rebuilt our color system
+ • Smashing Magazine: designing for Gen Z
+ • EdSurge: what students want from edtech
+ • CXL: form design best practices
+ • Web Design Hot: Brilliant design summary (third-party)
+ • Creative Bloq: Duolingo’s Feather Bold
+ • Brandfetch: Acely
+ • Made Good Designs: Magoosh (third-party, unofficial)
+
+
+
+                                                                                          12 / 13
+• Fontsource: Archivo
+• Fontsource: Bricolage Grotesque
+• Inter by Rasmus Andersson
+• Spline docs: exporting as code
+• Envato Tuts+: optimizing Spline scenes for Core Web Vitals
+• Codrops: building efficient three.js scenes
+
+
+
+
+                                                               13 / 13
+

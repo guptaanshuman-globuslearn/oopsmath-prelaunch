@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<!--@include head-->
+<title>Email confirmed · {{brand.name}}</title>
+<meta name="description" content="Your waitlist email is confirmed.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Email confirmed · {{brand.name}}">
+<meta property="og:description" content="Your waitlist email is confirmed.">
+<script type="module" src="/src/page.js"></script>
+</head>
+<body class="page">
+<!--@include nav-->
+<main id="main">
+<div data-status="ok">
+<p class="eyebrow">Waitlist</p>
+<h1>You're confirmed.</h1>
+<p class="lede">Thanks. Your place in line is saved, and friends you refer now count. We'll email you before launch.</p>
+<p><a class="btn" href="/#trick">Try a trick while you wait</a></p>
+</div>
+<div data-status="invalid" hidden>
+<h1>That link didn't work.</h1>
+<p class="lede">It may be old or already replaced by a newer email. Join again with the same email and we'll send a fresh link.</p>
+<p><a class="btn" href="/#join">Back to the waitlist</a></p>
+</div>
+<script type="module">
+const s = new URLSearchParams(location.search).get("status");
+if (s === "invalid") { document.querySelector('[data-status="ok"]').hidden = true; document.querySelector('[data-status="invalid"]').hidden = false; }
+</script>
+</main>
+<!--@include footer-->
+<!--@include joined-->
+</body>
+</html>
