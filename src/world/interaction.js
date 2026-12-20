@@ -57,10 +57,37 @@ export function createInteraction(ctx) {
     if (!down || e.pointerId !== down.id) return;
     const d = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
     if (e.target !== canvas || d > 10 || dt > 650) return;
-    const p = pick(e.clientX, e.clientY);
+    const touch = e.pointerType !== "mouse";
+    const p = touch ? pickNear(e.clientX, e.clientY) : pick(e.clientX, e.clientY);
     if (!p) return;
-    if (e.pointerType !== "touch") setDriving(true);
+    if (!touch) setDriving(true);
+    else showTap(p);
     onPick(p);
+  }
+  // fingers are less precise than a cursor: if the exact point hits only floor, look around it for an object
+  function pickNear(x, y) {
+    const p = pick(x, y);
+    if (p && p.type !== "tile") return p;
+    for (const r of [16, 30]) for (let a = 0; a < 8; a++) {
+      const q = pick(x + Math.cos(a * Math.PI / 4) * r, y + Math.sin(a * Math.PI / 4) * r);
+      if (q && q.type !== "tile") return q;
+    }
+    return p;
+  }
+  // touch has no hover, so a tap briefly shows what was tapped: glow + label, or the tile marker
+  let flash = null;
+  function showTap(p) {
+    if (flash && flash.g && flash.g !== hovered) setGlow(flash.g, false);
+    const active = getActiveZone();
+    flash = { until: performance.now() + 1300, g: p.type === "object" ? p.group : null };
+    if (flash.g) {
+      setGlow(flash.g, true);
+      const b = flash.g.userData.block;
+      tip.textContent = b.zone === active ? (b.tip || b.label) : "Go to " + zoneName(b.zone);
+      tip.classList.add("on");
+    } else if (p.type === "ball") { tip.textContent = "Hi!"; tip.classList.add("on"); }
+    else if (p.type === "tile" && p.zone === active && ctx.model.walkable(p.cell)) { marker.visible = true; marker.position.set(p.cell[0] + .5, .125, p.cell[1] + .5); flash.until = performance.now() + 600; }
+    ctx.invalidate && ctx.invalidate();
   }
   function onLeave() { pointer = null; dirty = true; ctx.invalidate && ctx.invalidate(); }
 
@@ -97,7 +124,12 @@ export function createInteraction(ctx) {
   /* called once per frame by the world loop; returns true while hover animations are moving */
   function update(dt) {
     let busy = false;
-    if (dirty) {
+    if (flash && performance.now() > flash.until) {
+      if (flash.g && flash.g !== hovered) setGlow(flash.g, false);
+      if (!hovered) { tip.classList.remove("on"); marker.visible = false; }
+      flash = null; busy = true;
+    }
+    if (dirty && !flash) { // a tap flash (touch only) owns the label until it ends
       dirty = false;
       const p = pointer && pointer.onCanvas && !pointer.touch ? pick(pointer.x, pointer.y) : null;
       const active = getActiveZone();
@@ -117,6 +149,7 @@ export function createInteraction(ctx) {
       busy = true;
     }
     if (hovered) placeTip(hovered);
+    else if (flash && flash.g) { placeTip(flash.g); busy = true; }
     else if (tip.classList.contains("on")) { v.copy(ball.root.position); v.y += ball.R * 2.4; v.project(camera.cam); const r = canvas.getBoundingClientRect(); tip.style.transform = `translate(${(v.x + 1) / 2 * r.width}px, ${(1 - v.y) / 2 * r.height}px) translate(-50%, -100%)`; }
     // hover lift
     pickables.forEach(g => {

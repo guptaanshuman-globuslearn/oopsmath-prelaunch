@@ -34,6 +34,20 @@ keyboard drive (Enter) ─────┘
 
 Every action works without 3D: the HTML updates, and the world only adds the choreography. When the visitor scrolls away mid-move, the ball retraces its steps to the road, then carries on.
 
+## Phones (under 900 px wide)
+
+- **Stage model:** the world is a stage in the free gap above or below the zone's panel. `setAnchor()` in `src/site/home.js` keeps the character centred in the biggest gap as the panel scrolls, so it never hides behind text.
+- **Holds:** the character stays at a zone from when the panel's top reaches about 72% of the screen until the panel has been read through (its bottom at 50%). The space between panels (`.zone` padding in the phone block of `site.css`) is the journey.
+- **Hero:** compact, with the stage below it.
+- **Taps:**
+  - A tap that hits only floor searches a 16–30 px ring for an object.
+  - A tap briefly glows the object and shows its label (touch has no hover). Tapping a tile flashes its marker.
+- **Steady layout:** the address bar showing or hiding (a height-only resize) doesn't re-plan the page; a steady viewport height is used.
+- **Camera and rendering:**
+  - The camera is slightly closer (`baseVw` 8.8 under 500 px).
+  - Pixel ratio is capped at 1.5.
+  - Idle animation runs at about 20 fps on touch devices.
+
 ## Behaviour rules
 
 - **Rendering:** full rate while anything moves; about 30 fps for idle life (bob, orbit ring, flag); stops when the tab is hidden.

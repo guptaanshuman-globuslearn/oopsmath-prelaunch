@@ -99,6 +99,22 @@ main{position:relative;z-index:1}
   .panel{max-width:460px;position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto}
   .hero-panel{max-width:520px;position:static;max-height:none;overflow:visible}
 }
+/* phones: the world is a stage above or below each panel (src/site/home.js keeps the character in that gap).
+   Panels start low so the zone is visible on arrival; the space between panels is the journey. */
+@media(max-width:899px){
+  .zone{min-height:0;padding:62svh 12px 26svh}
+  #hero{min-height:0;padding:80px 16px 46svh}
+  .panel{padding:18px;border-radius:18px}
+  .hero-panel{padding:0}
+  .hero-panel h1{font-size:clamp(28px,8vw,38px)}
+  .hero-panel .lede{font-size:16px;margin-top:10px}
+  .hero-panel .waitlist{margin-top:16px}
+  .hero-panel .wl-note{display:none}
+  .hero-panel .chips{margin-top:10px;gap:6px}
+  .hero-panel .chips li{font-size:12px;padding:4px 10px}
+  .hero-panel .under{margin-top:12px}
+  .has3d .hero-panel{background:linear-gradient(180deg,rgba(246,245,250,.92) 70%,rgba(246,245,250,0));margin:-8px -16px 0;padding:8px 16px 18px;width:calc(100% + 32px);max-width:none}
+}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 /* try a trick */

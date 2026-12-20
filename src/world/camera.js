@@ -24,13 +24,13 @@ export function createCamera(model, opts) {
   const sp = {
     x: spring(0, 6), z: spring(0, 6),
     zoom: spring(1, 3.2), pitch: spring(.58, 3.2),
-    ax: spring(.5, 5), ay: spring(.5, 5)
+    ax: spring(.5, 5), ay: spring(.5, 9) // ay is quicker: on phones it follows the gap beside the panel as you scroll
   };
   let anchor = { x: .5, y: .5 };
   let introZoom = reduce ? 1 : .55, introT = reduce ? -1 : 0;
   const right = new THREE.Vector3(), up = new THREE.Vector3(), dir = new THREE.Vector3();
 
-  function resize(w, h) { W = w; H = h; baseVw = W < 700 ? 9.6 : W < 1100 ? 15 : 17.5; }
+  function resize(w, h) { W = w; H = h; baseVw = W < 500 ? 8.8 : W < 700 ? 9.6 : W < 1100 ? 15 : 17.5; }
 
   function framingAt(p) {
     if (p <= stops[0]) return zoneCam[0];

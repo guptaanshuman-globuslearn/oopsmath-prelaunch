@@ -166,6 +166,8 @@ export function createWorld(canvas, model, theme, opts) {
   let running = true, raf = 0, needs = true, lastRender = 0, t = 0;
   let intro = reduce ? null : { t: 0 };
   let slow = 0, frameEma = 16;
+  // idle life rate: ~30 fps, ~20 fps on touch devices to save battery
+  const idleMs = matchMedia("(pointer: coarse)").matches ? 50 : 33;
   function invalidate() { needs = true; if (running && !raf) raf = requestAnimationFrame(frame); }
   const tmp = new T.Vector3(), camTarget = new T.Vector3();
 
@@ -233,7 +235,7 @@ export function createWorld(canvas, model, theme, opts) {
     const active = needs || moving || intro || tweens.length || chBusy || animBusy || hoverBusy || camBusy;
     needs = false;
     // idle life (bob, orbit ring, flag) at ~30 fps; nothing at all under reduce motion once settled
-    const idleDue = !reduce && now - lastRender > 33;
+    const idleDue = !reduce && now - lastRender > idleMs;
     if (active || idleDue) {
       const r0 = performance.now();
       renderer.render(scene, camera.cam);
@@ -269,6 +271,7 @@ export function createWorld(canvas, model, theme, opts) {
   return Object.assign(api, {
     setProgress, detour: detourTo, local, blockCell, standFor, ballCell, fx, setRunning, dispose, invalidate,
     setAnchor(x, y) { camera.setAnchor(x, y); invalidate(); },
+    canvasHeight: () => H,
     setActiveZone(id) { activeZone = id; interaction.refresh(); },
     walkable: c => model.walkable(c),
     zoneOf: c => model.zoneOf(c),

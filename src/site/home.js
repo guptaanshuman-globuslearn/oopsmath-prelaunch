@@ -36,7 +36,7 @@ export function initHome({ getWorld }) {
   }
   function scrollToZone(id, focusSel) {
     const s = sectionOf(id); if (!s) return;
-    const y = anchors[sections.indexOf(s)];
+    const y = targets[sections.indexOf(s)];
     scrollTo({ top: y != null ? y : s.offsetTop, behavior: reduce ? "auto" : "smooth" });
     if (focusSel) later(() => { const el = $(focusSel, s); el && el.focus({ preventScroll: true }); }, 600);
   }
@@ -200,27 +200,47 @@ export function initHome({ getWorld }) {
     else { w.fx.hop(); w.fx.mood("happy", 2); }
   }
 
-  /* ---------- scroll drives the character ---------- */
-  let anchors = [];
+  /* ---------- scroll drives the character ----------
+     Each zone has a hold interval of scroll positions where the character stays at its stop; between two
+     holds it rolls the road. Desktop: the panel is sticky beside the world, so a short hold around the
+     section's middle. Phone: the panel scrolls over the world, so the hold lasts from "panel top at ~70% of
+     the screen" until the panel has been read through; the gap between panels is the journey. */
+  const PHONE = 900;
+  const isPhone = () => innerWidth < PHONE;
+  // a steady viewport height: mobile browsers change innerHeight as the address bar shows and hides
+  let stableVh = innerHeight, vhWidth = innerWidth;
+  const VH = () => { if (innerWidth !== vhWidth) { vhWidth = innerWidth; stableVh = innerHeight; } else stableVh = Math.max(stableVh, innerHeight); return stableVh; };
+  const docTop = el => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };
+  let holds = [], targets = [];
   function measure() {
-    const vh = innerHeight, max = document.documentElement.scrollHeight - vh;
-    anchors = sections.map((s, k) => {
-      if (k === 0) return 0;
-      if (k === sections.length - 1) return Math.max(0, max);
-      return Math.min(max, Math.max(0, s.offsetTop + (s.offsetHeight - vh) / 2));
-    });
+    const vh = VH(), max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    const clamp = v => Math.min(max, Math.max(0, v));
+    if (!isPhone()) {
+      const dwell = vh * .16;
+      holds = sections.map((s, k) => {
+        const a = k === 0 ? 0 : k === sections.length - 1 ? max : clamp(s.offsetTop + (s.offsetHeight - vh) / 2);
+        return [k === 0 ? 0 : clamp(a - dwell), k === sections.length - 1 ? max : clamp(a + dwell)];
+      });
+      targets = holds.map(h => (h[0] + h[1]) / 2);
+    } else {
+      holds = sections.map((s, k) => {
+        const panel = $(".panel", s), top = docTop(panel), bottom = top + panel.offsetHeight;
+        const a = k === 0 ? 0 : clamp(top - vh * .72);
+        const b = k === sections.length - 1 ? max : clamp(Math.max(a + vh * .1, bottom - vh * .5));
+        return [a, b];
+      });
+      targets = holds.map((h, k) => k === 0 ? 0 : Math.min(h[1], h[0] + vh * .12));
+    }
   }
   function progressAt(y) {
     const w = W(); if (!w) return 0;
-    const st = w.roadStops, dwell = innerHeight * .16;
-    if (y <= anchors[0] + dwell) return st[0];
-    for (let k = 0; k < anchors.length - 1; k++) {
-      const a = anchors[k] + dwell, b = anchors[k + 1] - dwell;
-      if (y <= anchors[k + 1]) {
-        if (y <= a) return st[k];
-        if (y >= b) return st[k + 1];
+    const st = w.roadStops;
+    for (let k = 0; k < holds.length; k++) {
+      if (y <= holds[k][1]) {
+        if (k === 0 || y >= holds[k][0]) return st[k];
+        const a = holds[k - 1][1], b = holds[k][0];
         const t = (y - a) / Math.max(1, b - a);
-        return st[k] + (st[k + 1] - st[k]) * (t * t * (3 - 2 * t));
+        return st[k - 1] + (st[k] - st[k - 1]) * (t * t * (3 - 2 * t));
       }
     }
     return st[st.length - 1];
@@ -230,8 +250,11 @@ export function initHome({ getWorld }) {
   function onScroll() {
     const y = scrollY, w = W();
     if (w) w.setProgress(progressAt(y));
-    let k = 0, best = Infinity; anchors.forEach((a, n) => { const d = Math.abs(a - y); if (d < best) { best = d; k = n; } });
+    // the active zone: the hold we're in, else the nearest one
+    let k = 0, best = Infinity;
+    holds.forEach((h, n) => { const d = y < h[0] ? h[0] - y : y > h[1] ? y - h[1] : 0; if (d < best) { best = d; k = n; } });
     if (k !== activeZone) { activeZone = k; enterZone(zoneOrder[k]); }
+    else if (isPhone()) setAnchor();
   }
   function enterZone(id) {
     const sid = sections[activeZone].id;
@@ -243,17 +266,32 @@ export function initHome({ getWorld }) {
     if (id === "why" && w) w.fx.grow("why");
     setAnchor();
   }
+  // where on screen the character sits. Phone: in the middle of the biggest free gap above or below
+  // the zone's panel, so it never hides behind the text; it follows the gap as the panel scrolls.
+  const NAV = 64;
   function setAnchor() {
     const w = W(); if (!w) return;
-    const wide = innerWidth >= 900, id = zoneOrder[Math.max(0, activeZone)];
-    if (wide) w.setAnchor(id === "hero" ? .7 : .68, .5);
-    else w.setAnchor(.5, id === "hero" ? .78 : .27);
+    const id = zoneOrder[Math.max(0, activeZone)];
+    if (!isPhone()) { w.setAnchor(id === "hero" ? .7 : .68, .5); return; }
+    const H = innerHeight, CH = (w.canvasHeight && w.canvasHeight()) || H;
+    const p = $(".panel", sections[Math.max(0, activeZone)]).getBoundingClientRect();
+    const aTop = NAV, aBot = Math.min(Math.max(p.top, NAV), H), bTop = Math.min(Math.max(p.bottom, NAV), H), bBot = H;
+    const gapA = aBot - aTop, gapB = bBot - bTop, MIN = 130;
+    let y;
+    if (gapA >= gapB) y = gapA > MIN ? (aTop + aBot) / 2 + 10 : Math.max(NAV + 40, aBot - 50);
+    else y = gapB > MIN ? (bTop + bBot) / 2 : Math.min(H - 40, bTop + 50);
+    w.setAnchor(.5, y / CH);
   }
   // timer starts when the question is on screen even without 3D
   if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting && startTimer()), { threshold: .5 }).observe($(".qbox"));
 
   addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", () => { measure(); onScroll(); setAnchor(); });
+  let lastW = innerWidth;
+  addEventListener("resize", () => {
+    // the address bar showing/hiding only changes the height: don't re-plan the whole page for that
+    if (isPhone() && innerWidth === lastW) { setAnchor(); return; }
+    lastW = innerWidth; measure(); onScroll(); setAnchor();
+  });
   addEventListener("load", () => { measure(); onScroll(); });
   measure(); onScroll();
 
