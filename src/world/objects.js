@@ -12,7 +12,7 @@ export function makeBuilders(kit, opts) {
   return {
     wall(b, H) {
       const g = new T.Group(); g.add(slab(b.w * .86, b.d * .9, H, .08, std(C.white)));
-      const p = label(opts.brandName || "OpsMath", b.d * .82, b.d * .82 * 200 / 1024, { w: 1024, h: 200, fg: C.brand, size: 150 });
+      const p = label(opts.brandName || "OopsMath", b.d * .82, b.d * .82 * 200 / 1024, { w: 1024, h: 200, fg: C.brand, size: 150 });
       p.rotation.y = Math.PI / 2; p.position.set(b.w * .43 + .045, H * .52, 0); g.add(p); return g;
     },
     board(b, H, e) {
@@ -36,7 +36,7 @@ export function makeBuilders(kit, opts) {
     },
     post(b, H, e) {
       const g = new T.Group(); const pole = new T.Mesh(new T.CylinderGeometry(.035, .035, H, 10), std(C.ink)); pole.position.y = H / 2; g.add(pole);
-      const sp = new T.Sprite(new T.SpriteMaterial({ map: textTex(e.text || opts.brandName || "OpsMath", { w: 512, h: 128, bg: C.ink, fg: C.trick, size: 52, weight: 700, font: "body" }) }));
+      const sp = new T.Sprite(new T.SpriteMaterial({ map: textTex(e.text || opts.brandName || "OopsMath", { w: 512, h: 128, bg: C.ink, fg: C.trick, size: 52, weight: 700, font: "body" }) }));
       sp.scale.set(1.1, .275, 1); sp.position.y = H + .16; g.add(sp); return g;
     },
     card(b, H) {

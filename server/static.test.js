@@ -10,7 +10,7 @@ import { loadConfig } from "./config.js";
 
 let dir, app, db;
 before(() => {
-  dir = mkdtempSync(join(tmpdir(), "opsmath-static-"));
+  dir = mkdtempSync(join(tmpdir(), "oopsmath-static-"));
   writeFileSync(join(dir, "index.html"), "<h1>home</h1>");
   writeFileSync(join(dir, "404.html"), "<h1>lost</h1>");
   writeFileSync(join(dir, "privacy.html"), "<h1>privacy</h1>");

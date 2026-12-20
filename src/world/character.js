@@ -1,5 +1,5 @@
 /*
-  The OpsMath character (brand kit, "The character"): a glossy blue glass shell with white speckles that
+  The OopsMath character (brand kit, "The character"): a glossy blue glass shell with white speckles that
   rolls, around an upright white core with an ink visor, two gold ring eyes and a slow gold orbit ring.
   The shell rolls; the face looks where it is going, or at what the visitor points at.
 

@@ -115,7 +115,7 @@
         const ux = (R[0] - B[0]) / len, uy = (R[1] - B[1]) / len;
         const fs = Math.min(H * .5, len / 6.2);
         const tx = mk("text", { transform: `matrix(${ux.toFixed(4)},${uy.toFixed(4)},0,1,${B[0].toFixed(1)},${(B[1] - H * .22).toFixed(1)})`, x: len * .1, y: 0, "font-family": "Archivo, Inter, sans-serif", "font-weight": 900, "font-size": fs.toFixed(1), fill: "#5B3DF5", "font-stretch": "118%", class: "bn" }, g);
-        tx.textContent = "OpsMath";
+        tx.textContent = "OopsMath";
       }
       if (e.kind === "console") {
         const s = mk("path", { d: rounded([up(T), up(R), up(B), up(L)].map(p => [p[0] + (c[0] - p[0]) * .25, p[1] - 1 + (c[1] - H - p[1]) * .25]), 3), fill: "#211A4D", class: "screen" }, g);

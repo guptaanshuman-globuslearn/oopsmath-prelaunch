@@ -1,5 +1,5 @@
 /*
-  2D blueprint of the OpsMath prelaunch world.
+  2D blueprint of the OopsMath prelaunch world.
   buildModel() and buildSVG() are plain functions of WORLD, so they also run outside a browser.
   The rest wires up the page: the ball, the camera frame, scroll, clicks and the tour.
 */
@@ -50,7 +50,7 @@
       return [t, r, b, l].map(p => [cx + (p[0] - cx) * k, cy + (p[1] - cy) * k]);
     };
     const out = [];
-    out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${P.width.toFixed(0)} ${P.height.toFixed(0)}" width="${P.width.toFixed(0)}" height="${P.height.toFixed(0)}" role="img" aria-label="Blueprint of the OpsMath prelaunch world: eight zones joined by a road">`);
+    out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${P.width.toFixed(0)} ${P.height.toFixed(0)}" width="${P.width.toFixed(0)}" height="${P.height.toFixed(0)}" role="img" aria-label="Blueprint of the OopsMath prelaunch world: eight zones joined by a road">`);
     out.push(`<rect width="100%" height="100%" fill="#121212"/>`);
 
     // zone footprints

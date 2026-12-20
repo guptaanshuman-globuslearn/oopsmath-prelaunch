@@ -8,7 +8,7 @@ import { canonicalEmail, checkEmail } from "./waitlist/validate.js";
 import { maskEmail } from "./log.js";
 
 function setup(env = {}) {
-  const config = loadConfig({ TRUST_PROXY: "1", RATE_LIMIT_MAX: "1000", SITE_URL: "https://opsmath.test", ...env });
+  const config = loadConfig({ TRUST_PROXY: "1", RATE_LIMIT_MAX: "1000", SITE_URL: "https://oopsmath.test", ...env });
   const db = openDb({ path: ":memory:" });
   const mailer = createMemoryMailer();
   const app = createApp({ db, mailer, config });
@@ -57,12 +57,12 @@ describe("POST /api/waitlist", () => {
     assert.equal(t.mailer.sent.length, 1);
     const mail = t.mailer.sent[0];
     assert.equal(mail.to, "jordan.lee@example.com");
-    assert.match(mail.text, /https:\/\/opsmath\.test\/api\/waitlist\/confirm\?token=/);
-    assert.ok(mail.text.includes(`https://opsmath.test/?ref=${body.referralCode}`));
+    assert.match(mail.text, /https:\/\/oopsmath\.test\/api\/waitlist\/confirm\?token=/);
+    assert.ok(mail.text.includes(`https://oopsmath.test/?ref=${body.referralCode}`));
     assert.match(mail.text, /\/api\/waitlist\/unsubscribe\?token=/);
     assert.ok(mail.text.includes("SAT® is a trademark registered by the College Board"));
     assert.ok(mail.html.includes("Confirm my email"));
-    assert.match(mail.headers["List-Unsubscribe"], /^<https:\/\/opsmath\.test\/api\/waitlist\/unsubscribe\?token=/);
+    assert.match(mail.headers["List-Unsubscribe"], /^<https:\/\/oopsmath\.test\/api\/waitlist\/unsubscribe\?token=/);
 
     const row = await t.db.findByEmail("jordan.lee@example.com");
     assert.equal(row.source, "hero");
@@ -319,9 +319,9 @@ describe("stats, health, misc", () => {
   test("CORS only when CORS_ORIGIN is set", async () => {
     const res = await t.app.request("/api/health", { headers: { Origin: "https://evil.test" } });
     assert.equal(res.headers.get("access-control-allow-origin"), null);
-    const t2 = setup({ CORS_ORIGIN: "https://opsmath.com" });
-    const ok = await t2.app.request("/api/health", { headers: { Origin: "https://opsmath.com" } });
-    assert.equal(ok.headers.get("access-control-allow-origin"), "https://opsmath.com");
+    const t2 = setup({ CORS_ORIGIN: "https://oopsmath.com" });
+    const ok = await t2.app.request("/api/health", { headers: { Origin: "https://oopsmath.com" } });
+    assert.equal(ok.headers.get("access-control-allow-origin"), "https://oopsmath.com");
     await t2.db.close();
   });
 });

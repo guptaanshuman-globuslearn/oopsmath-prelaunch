@@ -1,5 +1,5 @@
 /*
-  OpsMath prelaunch world: the single source of truth for the layout.
+  OopsMath prelaunch world: the single source of truth for the layout.
   The 3D world (src/world/) and the 2D blueprint (tools/blueprint/) both read this file.
 
   Coordinates are tiles on one isometric grid:

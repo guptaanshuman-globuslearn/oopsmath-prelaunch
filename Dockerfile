@@ -1,4 +1,4 @@
-# OpsMath prelaunch: builds the static site and runs the API + static server.
+# OopsMath prelaunch: builds the static site and runs the API + static server.
 FROM node:24-slim
 
 WORKDIR /app
@@ -12,7 +12,7 @@ RUN npm run build && npm prune --omit=dev
 
 ENV NODE_ENV=production \
     PORT=8787 \
-    DATABASE_PATH=/app/.data/opsmath.db \
+    DATABASE_PATH=/app/.data/oopsmath.db \
     OUTBOX_DIR=/app/.data/outbox
 
 RUN mkdir -p /app/.data && chown -R node:node /app/.data

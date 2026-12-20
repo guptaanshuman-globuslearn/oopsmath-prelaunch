@@ -1,6 +1,6 @@
-# OpsMath prelaunch site
+# OopsMath prelaunch site
 
-The prelaunch website for OpsMath, a trick-first SAT® Math prep platform. It's one long landing page set in an isometric 3D tile world. A character rolls between ten zones as you scroll, and you can tap objects in the world. Around it sit a few plain pages (tricks, parents, about, legal) and a referral waitlist backed by a small API.
+The prelaunch website for OopsMath, a trick-first SAT® Math prep platform. It's one long landing page set in an isometric 3D tile world. A character rolls between ten zones as you scroll, and you can tap objects in the world. Around it sit a few plain pages (tricks, parents, about, legal) and a referral waitlist backed by a small API.
 
 Product, research and brand sources: `docs/` (text copies of the three source documents).
 
@@ -20,7 +20,7 @@ npm run dev          # site on http://localhost:5173, API on :8787 (Vite proxies
   - http://localhost:5173/tools/blueprint/ is the 2D blueprint of the world (not shipped).
   - `?no3d` on any page forces the plain, no-WebGL version.
 
-In dev, signup emails are written to `.data/outbox/` instead of being sent. Open one to click the confirm link. The local database is `.data/opsmath.db` (SQLite). Copy `.env.example` to `.env` to change settings.
+In dev, signup emails are written to `.data/outbox/` instead of being sent. Open one to click the confirm link. The local database is `.data/oopsmath.db` (SQLite). Copy `.env.example` to `.env` to change settings.
 
 ## How it fits together
 

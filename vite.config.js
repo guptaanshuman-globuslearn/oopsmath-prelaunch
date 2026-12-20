@@ -26,12 +26,12 @@ const urlOf = file => "/" + relative(root, file).replace(/\\/g, "/").replace(/in
 /* HTML helpers: <!--@include nav--> pulls src/partials/nav.html; {{brand.x}} and {{site.url}} fill from brand.js / env;
    <span class="tex" data-tex="..."> is rendered with KaTeX at build time, so math is real, indexable text. */
 function htmlPlugin(env) {
-  const siteUrl = (env.VITE_SITE_URL || "https://opsmath.com").replace(/\/$/, "");
+  const siteUrl = (env.VITE_SITE_URL || "https://oopsmath.com").replace(/\/$/, "");
   const vars = { ...Object.fromEntries(Object.entries(brand).map(([k, v]) => ["brand." + k, v])), "site.url": siteUrl, year: String(new Date().getFullYear()) };
   const fill = s => s.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (m, k) => (k in vars ? vars[k] : m));
   const unescape = s => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
   return {
-    name: "opsmath-html",
+    name: "oopsmath-html",
     transformIndexHtml: {
       order: "pre",
       handler(html, ctx) {
