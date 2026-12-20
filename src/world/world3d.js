@@ -30,19 +30,46 @@ export function createWorld(canvas, model, theme, opts) {
   const pmrem = new T.PMREMGenerator(renderer);
   const envMap = pmrem.fromScene(new RoomEnvironment(), .04).texture;
 
-  /* tiles */
+  /* tiles: glossy frosted-glass slabs over a blue light. Each zone sits on a soft glow that bleeds through
+     the gaps and the glass; tiles pick up more blue toward the zone's centre. */
   const TH = .12, TOP = TH + .002;
   const cellList = [...model.cells.values()];
-  const tiles = new T.InstancedMesh(kit.slabGeo(.9, .9, TH, .2), std(0xffffff, { roughness: .75 }), cellList.length);
+  const tileMat = new T.MeshPhysicalMaterial({
+    color: 0xffffff, roughness: .22, metalness: 0, clearcoat: 1, clearcoatRoughness: .12,
+    envMap, envMapIntensity: .55, transparent: true, opacity: .84,
+    emissive: new T.Color(theme.glow), emissiveIntensity: .05
+  });
+  const tiles = new T.InstancedMesh(kit.slabGeo(.9, .9, TH, .2), tileMat, cellList.length);
+  tiles.renderOrder = -2; // drawn before blob shadows and labels, which sit on top of the glass
   const m4 = new T.Matrix4(), col = new T.Color();
   const tileIndex = new Map();
-  const tileBase = new T.Color(theme.tile), roadBase = new T.Color(theme.road);
+  const tileBase = new T.Color(theme.tile), roadBase = new T.Color(theme.road), tileBlue = new T.Color(theme.brandTint);
+  const half = model.world.zoneSize / 2;
   cellList.forEach((c, k) => {
     m4.makeTranslation(c.i + .5, 0, c.j + .5); tiles.setMatrixAt(k, m4);
-    tiles.setColorAt(k, c.zone ? tileBase : roadBase); tileIndex.set(c.i + "," + c.j, k);
+    if (c.zone) {
+      const z = model.zones.find(zz => zz.z.id === c.zone);
+      const d = z ? Math.hypot(c.i + .5 - (z.i0 + half), c.j + .5 - (z.j0 + half)) / (half * 1.41) : 1;
+      col.copy(tileBase).lerp(tileBlue, .55 * Math.max(0, 1 - d) ** 1.4);
+    } else col.copy(roadBase);
+    tiles.setColorAt(k, col); tileIndex.set(c.i + "," + c.j, k);
   });
   scene.add(tiles);
-  model.zones.forEach(zz => { const s = shadowMesh(model.world.zoneSize * 1.9, .6); s.position.set(zz.i0 + model.world.zoneSize / 2, -.3, zz.j0 + model.world.zoneSize / 2); scene.add(s); });
+  const glowTex = (() => {
+    const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d");
+    const g = x.createRadialGradient(128, 128, 6, 128, 128, 126);
+    const a = new T.Color(theme.glow), b = new T.Color(theme.glow2), rgb = (cc, al) => `rgba(${Math.round(cc.r * 255)},${Math.round(cc.g * 255)},${Math.round(cc.b * 255)},${al})`;
+    a.convertLinearToSRGB(); b.convertLinearToSRGB();
+    g.addColorStop(0, rgb(a, .7)); g.addColorStop(.45, rgb(b, .3)); g.addColorStop(1, rgb(b, 0));
+    x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
+  })();
+  const glowMat = new T.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false });
+  model.zones.forEach(zz => {
+    const s = new T.Mesh(new T.PlaneGeometry(1, 1), glowMat); s.rotation.x = -Math.PI / 2;
+    s.scale.set(model.world.zoneSize * 2, model.world.zoneSize * 2, 1);
+    s.position.set(zz.i0 + half, -.35, zz.j0 + half); s.renderOrder = -3; scene.add(s);
+  });
 
   /* objects */
   const objects = {};   // by zone id, then by label

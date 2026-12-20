@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpsMath prelaunch world blueprint</title>
-<meta name="claude:search" content="A 2D isometric blueprint of the OpsMath prelaunch website, where the whole site is one tile world of eight zones (hero, try a trick, snap a question, flow of learning, builders, for parents, FAQ, footer) joined by a road. A ball character rolls along the road; a scroll slider, section buttons and a tour show how it moves. A second view shows the hero zone as the camera sees it, with the headline, waitlist form and the ball's intro as a playable storyboard. Dark blueprint with pink tile outlines, lime road and violet ball.">
+<meta name="claude:search" content="A 2D isometric blueprint of the OpsMath prelaunch website, where the whole site is one tile world of eight zones (hero, try a trick, snap a question, flow of learning, builders, for parents, FAQ, footer) joined by a road. A ball character rolls along the road; a scroll slider, section buttons and a tour show how it moves. A second view shows the hero zone as the camera sees it, with the headline, waitlist form and the ball's intro as a playable storyboard. Dark blueprint with pink tile outlines, gold road and blue ball.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -86,7 +86,7 @@
         <li><span class="sw tile"></span>World tile</li>
         <li><span class="sw road"></span>Road between sections</li>
         <li><span class="sw stop"></span>Stop tile, where each section opens</li>
-        <li><span class="sw lime"></span>Lime object: the one to notice in that zone</li>
+        <li><span class="sw gold"></span>Gold object: the one to notice in that zone</li>
         <li><span class="sw cam"></span>What the camera shows</li>
       </ul>
     </section>
@@ -94,7 +94,7 @@
     <section class="card refs">
       <h2>Your references</h2>
       <div class="refgrid">
-        <figure><img src="reference/character-style-reference.png" alt="A soft white robot with a violet glass helmet, the style reference for the character"><figcaption>Character style (someone else's design, style only)</figcaption></figure>
+        <figure><img src="reference/character-style-reference.png" alt="A soft white robot with a blue glass helmet, the style reference for the character"><figcaption>Character style (someone else's design, style only)</figcaption></figure>
         <figure><img src="reference/isometric-tiles-reference.png" alt="Rounded diamond tiles in pink outline with a green screen frame over them"><figcaption>Tile grid and camera frame</figcaption></figure>
       </div>
     </section>
@@ -142,10 +142,10 @@
       <ol class="steps">
         <li data-step="1" tabindex="0"><b>0 to 0.7 s, page loads.</b> The headline, form and button render first as HTML. Tiles rise in from back to front, 40 ms apart.</li>
         <li data-step="2" tabindex="0"><b>0.9 s, the ball drops</b> onto its stop tile, squashes on landing and bounces once.</li>
-        <li data-step="3" tabindex="0"><b>1.7 s, it wakes.</b> Lime eyes and orbit ring switch on. It idles with a small bob, and its eyes follow the cursor.</li>
-        <li data-step="4" tabindex="0"><b>Hover or focus Try a trick:</b> the ball rolls onto the lime pad, which glows. Moving away sends it back.</li>
+        <li data-step="3" tabindex="0"><b>1.7 s, it wakes.</b> Gold eyes and orbit ring switch on. It idles with a small bob, and its eyes follow the cursor.</li>
+        <li data-step="4" tabindex="0"><b>Hover or focus Try a trick:</b> the ball rolls onto the gold pad, which glows. Moving away sends it back.</li>
         <li data-step="5" tabindex="0"><b>Click Try a trick or scroll:</b> it rolls off the zone and down the road; the camera follows to Zone 2.</li>
-        <li data-step="6" tabindex="0"><b>Join the waitlist:</b> it rolls to the console, the screen turns lime, it hops, and the form shows the place in line.</li>
+        <li data-step="6" tabindex="0"><b>Join the waitlist:</b> it rolls to the console, the screen turns gold, it hops, and the form shows the place in line.</li>
       </ol>
       <p class="hint">Click a step to play it.</p>
     </section>
@@ -168,14 +168,14 @@
         <li><b>Desktop:</b> nav bar 64 px. Copy column on the left, about 38% of the width, centered vertically. The zone sits right of center with the ball at about 62% across and 55% down.</li>
         <li><b>Phone:</b> copy on top with the form full width; the zone sits in the lower half with the ball centered. The Join button stays reachable without scrolling on a 390 by 844 screen.</li>
         <li><b>The wordmark wall</b> stands behind the ball, like the big letters in your character reference. It carries the name only, so a rename changes one value.</li>
-        <li><b>Road out:</b> lime-tinted tiles leave the zone to the right, so the next step is visible before anyone scrolls.</li>
+        <li><b>Road out:</b> gold-tinted tiles leave the zone to the right, so the next step is visible before anyone scrolls.</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>Form states</h2>
       <ul class="kv">
-        <li><span>Idle</span>Placeholder, Join button in violet</li>
+        <li><span>Idle</span>Placeholder, Join button in blue</li>
         <li><span>Not valid</span>Checked when the field loses focus: "That email looks incomplete."</li>
         <li><span>Sending</span>Button shows a spinner; the ball turns toward the console</li>
         <li><span>Joined</span>Place in line and referral link; console lights; ball hops</li>

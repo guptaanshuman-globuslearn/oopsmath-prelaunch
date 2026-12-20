@@ -48,7 +48,7 @@ export function makeKit(theme) {
 
   const blob = (() => {
     const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d");
-    const g = x.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, "rgba(42,26,106,.40)"); g.addColorStop(1, "rgba(42,26,106,0)");
+    const g = x.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, "rgba(14,29,102,.38)"); g.addColorStop(1, "rgba(14,29,102,0)");
     x.fillStyle = g; x.fillRect(0, 0, 128, 128); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
   })();
   const blobMat = new T.MeshBasicMaterial({ map: blob, transparent: true, depthWrite: false });

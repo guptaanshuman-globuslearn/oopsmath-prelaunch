@@ -95,7 +95,7 @@
     // zone titles at each zone's back corner
     m.zones.forEach(zz => {
       const [x, y] = iso(zz.i0, zz.j0);
-      out.push(`<g class="ztitle"><rect x="${(x - 78).toFixed(1)}" y="${(y - 46).toFixed(1)}" width="156" height="28" rx="14" fill="${zz.z.tint}"/><text x="${x.toFixed(1)}" y="${(y - 27).toFixed(1)}" text-anchor="middle" font-family="Archivo, Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="${zz.z.tint === "#5B3DF5" ? "#FFFFFF" : "#0F1020"}">${zz.z.n}  ${esc(zz.z.name)}</text></g>`);
+      out.push(`<g class="ztitle"><rect x="${(x - 78).toFixed(1)}" y="${(y - 46).toFixed(1)}" width="156" height="28" rx="14" fill="${zz.z.tint}"/><text x="${x.toFixed(1)}" y="${(y - 27).toFixed(1)}" text-anchor="middle" font-family="Archivo, Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="${["#2E54F2","#0A1024","#C23A3A"].includes(zz.z.tint) ? "#FFFFFF" : "#0A1024"}">${zz.z.n}  ${esc(zz.z.name)}</text></g>`);
     });
     out.push(`<g id="frame"></g><g id="ball"></g>`);
     out.push(`</svg>`);

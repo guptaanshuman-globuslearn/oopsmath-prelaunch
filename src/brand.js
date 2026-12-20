@@ -9,7 +9,7 @@ export const brand = {
   description: "Trick-first SAT® Math prep: the fastest reliable method for every question type, and a mistake book that fixes you trick by trick.",
   contactEmail: "hello@opsmath.com", // placeholder until the domain is cleared
   disclaimer: "SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.",
-  themeColor: "#5B3DF5",
+  themeColor: "#2E54F2",
   locale: "en_US",
 };
 

@@ -56,7 +56,7 @@ Every action works without 3D: the HTML updates, and the world only adds the cho
 - **Reduced motion:** the ball and camera jump, the intro is skipped, there's no idle life, and the loop sleeps when nothing changes.
 - **No WebGL** (or a lost context, or `?no3d`): the canvas hides and the page becomes a compact, readable site.
 - **Drive mode:** after clicking in the world, arrow keys move the ball one tile and Enter uses the object beside it. Esc, or a click on the page, ends it.
-- **Brand colour rule:** lime marks only the trick (CTA pad, trick card, "the trick" tag), the flag, and the character's eyes and ring.
+- **Brand colour rule:** gold marks only the trick (CTA pad, trick card, "the trick" tag), the flag, and the character's eyes and ring.
 
 ## Tuning quick reference
 

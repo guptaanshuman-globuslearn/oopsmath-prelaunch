@@ -125,7 +125,7 @@ export function makeBuilders(kit, opts) {
       const g = new T.Group(); const base = new T.Mesh(new T.CylinderGeometry(.22, .26, .08, 24), std(C.ink)); base.position.y = .04; g.add(base);
       const pole = new T.Mesh(new T.CylinderGeometry(.03, .03, H, 10), std(C.ink)); pole.position.y = H / 2; g.add(pole);
       const fg = new T.PlaneGeometry(.75, .44, 10, 1); fg.translate(.375, 0, 0);
-      const flag = new T.Mesh(fg, std(C.trick, { side: T.DoubleSide })); flag.position.set(.03, H * .35, 0); g.add(flag);
+      const flag = new T.Mesh(fg, std(C.trick, { side: T.DoubleSide, emissive: new T.Color(C.trick), emissiveIntensity: .45, roughness: .35, metalness: .25 })); flag.position.set(.03, H * .35, 0); g.add(flag);
       const top = new T.Mesh(new T.SphereGeometry(.06, 12, 10), std(C.brand)); top.position.y = H; g.add(top);
       g.rotation.y = Math.PI / 4; g.userData.flag = flag; g.userData.flagTop = H - .25;
       const base0 = [...fg.attributes.position.array];

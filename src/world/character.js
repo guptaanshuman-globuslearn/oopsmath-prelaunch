@@ -1,6 +1,6 @@
 /*
-  The OpsMath character (brand kit, "The character"): a glossy violet glass shell with white speckles that
-  rolls, around an upright white core with an ink visor, two lime ring eyes and a slow lime orbit ring.
+  The OpsMath character (brand kit, "The character"): a glossy blue glass shell with white speckles that
+  rolls, around an upright white core with an ink visor, two gold ring eyes and a slow gold orbit ring.
   The shell rolls; the face looks where it is going, or at what the visitor points at.
 
   Life: gaze follows the pointer or a hovered object, blinks, idle glances, moods (happy, sad, surprised),

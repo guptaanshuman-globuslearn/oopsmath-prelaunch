@@ -14,7 +14,7 @@
   action:  what a click/tap on the object does. "name:arg", handled in src/site/home.js.
   tip:     the label shown when the pointer is over the object.
   Colours: objects use token names (see src/world/theme.js), so a palette change in design/tokens.css
-           carries into the 3D world. Brand rule: lime (trick) marks only the trick, the flag and the ball.
+           carries into the 3D world. Brand rule: gold (trick) marks only the trick, the flag and the ball.
 */
 export const WORLD = {
   tile: { w: 64, h: 32 },
@@ -33,7 +33,7 @@ export const WORLD = {
 
   zones: [
     {
-      id: "hero", n: 1, name: "Hero", center: [3, 3], stop: [3, 3], tint: "#5B3DF5",
+      id: "hero", n: 1, name: "Hero", center: [3, 3], stop: [3, 3], tint: "#2E54F2",
       cam: { zoom: 0.9, pitch: 0.58 },
       content: ["Headline and one-line pitch", "Main call to action: Try a trick", "Waitlist: email field and Join button"],
       elements: [
@@ -48,7 +48,7 @@ export const WORLD = {
       mobile: "Headline and waitlist sit in an HTML card over the top of the world; the ball stays in view under it."
     },
     {
-      id: "trick", n: 2, name: "Try a trick", center: [13, 5], stop: [3, 3], tint: "#D4F55A",
+      id: "trick", n: 2, name: "Try a trick", center: [13, 5], stop: [3, 3], tint: "#F1CF72",
       cam: { zoom: 0.85, pitch: 0.62 },
       content: ["One original SAT-style question with a 95-second timer", "Answers A to D", "Long way vs trick way, side by side"],
       elements: [
@@ -66,7 +66,7 @@ export const WORLD = {
       mobile: "Answer tiles get larger tap targets; the long way and trick way open as a bottom sheet."
     },
     {
-      id: "why", n: 3, name: "Why tricks", center: [11, 19], stop: [3, 4], tint: "#0F1020",
+      id: "why", n: 3, name: "Why tricks", center: [11, 19], stop: [3, 4], tint: "#0A1024",
       cam: { zoom: 0.9, pitch: 0.55 },
       content: ["44 questions", "70 minutes", "About 95 seconds each", "Only the final answer is scored"],
       elements: [
@@ -82,7 +82,7 @@ export const WORLD = {
       mobile: "The three numbers are an HTML row in the panel."
     },
     {
-      id: "snap", n: 4, name: "Snap a question", center: [25, 17], stop: [4, 3], tint: "#A898FF",
+      id: "snap", n: 4, name: "Snap a question", center: [25, 17], stop: [4, 3], tint: "#93ADFF",
       cam: { zoom: 0.95, pitch: 0.6 },
       content: ["What Snap a question does, in 3 steps", "Sample question run through the scanner", "At launch label"],
       elements: [
@@ -99,7 +99,7 @@ export const WORLD = {
       mobile: "The three tags become a swipeable row of cards under the world."
     },
     {
-      id: "flow", n: 5, name: "How it works", center: [23, 31], stop: [2, 3], tint: "#5B3DF5",
+      id: "flow", n: 5, name: "How it works", center: [23, 31], stop: [2, 3], tint: "#2E54F2",
       cam: { zoom: 1.1, pitch: 0.72 },
       content: ["Learn the trick", "Practice and mock", "Mistake book", "Fixed: back to practice until it sticks"],
       elements: [
@@ -115,7 +115,7 @@ export const WORLD = {
       mobile: "Steps are also listed as a numbered HTML list below the world."
     },
     {
-      id: "mistakes", n: 6, name: "Mistake book", center: [37, 29], stop: [3, 3], tint: "#C2362B",
+      id: "mistakes", n: 6, name: "Mistake book", center: [37, 29], stop: [3, 3], tint: "#C23A3A",
       cam: { zoom: 0.9, pitch: 0.62 },
       content: ["Missed", "Practicing", "Fixed"],
       elements: [
@@ -130,7 +130,7 @@ export const WORLD = {
       mobile: "The rows are an HTML list in the panel."
     },
     {
-      id: "parents", n: 7, name: "For parents", center: [35, 43], stop: [3, 4], tint: "#D4F55A",
+      id: "parents", n: 7, name: "For parents", center: [35, 43], stop: [3, 4], tint: "#F1CF72",
       cam: { zoom: 1.15, pitch: 0.56 },
       content: ["Clear on price (USD, shown before signup)", "Private by design (no selling data, 13+)", "Practice that targets real gaps"],
       elements: [
@@ -145,7 +145,7 @@ export const WORLD = {
       mobile: "Pillars become three HTML cards; the house stays in the background."
     },
     {
-      id: "builders", n: 8, name: "Builders", center: [49, 41], stop: [3, 3], tint: "#A898FF",
+      id: "builders", n: 8, name: "Builders", center: [49, 41], stop: [3, 3], tint: "#93ADFF",
       cam: { zoom: 0.8, pitch: 0.55 },
       content: ["Founder photos and one-line backgrounds", "Math reviewer with credentials", "Real people only"],
       elements: [
@@ -159,7 +159,7 @@ export const WORLD = {
       mobile: "Cards stack vertically in HTML; the pedestals stay as a backdrop."
     },
     {
-      id: "faq", n: 9, name: "FAQ", center: [47, 55], stop: [3, 3], tint: "#5B3DF5",
+      id: "faq", n: 9, name: "FAQ", center: [47, 55], stop: [3, 3], tint: "#2E54F2",
       cam: { zoom: 0.95, pitch: 0.6 },
       content: ["When does it launch?", "How much will it cost?", "Is it affiliated with College Board?", "Which devices?", "What happens to my email?", "GMAT and GRE?"],
       elements: [
@@ -176,7 +176,7 @@ export const WORLD = {
       mobile: "Questions are a plain accordion under the world, so all answers are readable without the 3D."
     },
     {
-      id: "footer", n: 10, name: "Footer", center: [57, 57], stop: [3, 3], tint: "#A898FF",
+      id: "footer", n: 10, name: "Footer", center: [57, 57], stop: [3, 3], tint: "#93ADFF",
       cam: { zoom: 1.55, pitch: 0.7 },
       content: ["Last waitlist form", "SAT® disclaimer", "Privacy, Terms, Contact"],
       elements: [
