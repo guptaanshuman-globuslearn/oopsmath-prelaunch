@@ -188,8 +188,9 @@ mark{background:var(--om-trick-bg);color:var(--om-trick-fg);padding:1px 4px;bord
 .grad{margin-top:10px}
 
 /* footer */
-#join{flex-direction:column;gap:40px}
-@media(min-width:900px){#join{justify-content:center}}
+/* the last section ends the page at the footer: no scroll room after it, and its panel doesn't stick */
+#join{flex-direction:column;gap:40px;min-height:100vh;min-height:100svh;padding-bottom:24px}
+@media(min-width:900px){#join{min-height:100vh;justify-content:flex-end;padding-top:calc(var(--nav-h) + 32px);padding-bottom:32px}#join .panel{position:static;max-height:none}}
 .foot{width:100%;max-width:1240px;font-size:14px;color:#3E4256;display:grid;gap:10px;background:rgba(255,255,255,.88);border-radius:18px;padding:18px 22px}
 .foot-top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
 .foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
