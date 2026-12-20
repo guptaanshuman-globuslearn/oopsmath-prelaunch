@@ -34,11 +34,42 @@ export function createWorld(canvas, model, theme, opts) {
      the gaps and the glass; tiles pick up more blue toward the zone's centre. */
   const TH = .12, TOP = TH + .002;
   const cellList = [...model.cells.values()];
+  // liquid glass: clear in the middle, denser and brighter toward the rim, a soft sheen across the top,
+  // and a thin blue border along each tile's rounded edge (all in a small shader patch below)
   const tileMat = new T.MeshPhysicalMaterial({
-    color: 0xffffff, roughness: .22, metalness: 0, clearcoat: 1, clearcoatRoughness: .12,
-    envMap, envMapIntensity: .55, transparent: true, opacity: .84,
-    emissive: new T.Color(theme.glow), emissiveIntensity: .05
+    color: 0xffffff, roughness: .08, metalness: 0, clearcoat: 1, clearcoatRoughness: .04,
+    envMap, envMapIntensity: .9, transparent: true, opacity: .6,
+    emissive: new T.Color(theme.glow), emissiveIntensity: .04
   });
+  const glass = {
+    uBorder: { value: new T.Color(theme.brand) },      // the rim colour
+    uBorderStrength: { value: .45 },                    // how blue the border is (0..1)
+    uSheen: { value: .16 },                             // the light streak across the top
+    uHalf: { value: .45 }, uRadius: { value: .2 }       // tile shape: half size and corner radius
+  };
+  tileMat.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, glass);
+    sh.vertexShader = sh.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vTileLocal;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvTileLocal = position;");
+    sh.fragmentShader = sh.fragmentShader
+      .replace("#include <common>", `#include <common>
+varying vec3 vTileLocal;
+uniform vec3 uBorder; uniform float uBorderStrength, uSheen, uHalf, uRadius;`)
+      .replace("#include <opaque_fragment>", `
+{
+  // distance to the tile's rounded-rectangle outline (0 on the top face's edge, >0 on the bevel)
+  vec2 q = abs(vTileLocal.xz) - vec2(uHalf - uRadius);
+  float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uRadius;
+  float border = smoothstep(-0.055, -0.012, d);
+  float fres = pow(1.0 - saturate(abs(dot(normal, geometryViewDir))), 2.5);
+  float sheen = smoothstep(0.15, -0.55, vTileLocal.x + vTileLocal.z) * step(0.1, normal.y);
+  outgoingLight = mix(outgoingLight, uBorder * 1.15, border * uBorderStrength);
+  outgoingLight += vec3(1.0) * (uSheen * sheen + 0.35 * fres);
+  diffuseColor.a = clamp(diffuseColor.a + border * 0.3 + fres * 0.35, 0.0, 1.0);
+}
+#include <opaque_fragment>`);
+  };
   const tiles = new T.InstancedMesh(kit.slabGeo(.9, .9, TH, .2), tileMat, cellList.length);
   tiles.renderOrder = -2; // drawn before blob shadows and labels, which sit on top of the glass
   const m4 = new T.Matrix4(), col = new T.Color();

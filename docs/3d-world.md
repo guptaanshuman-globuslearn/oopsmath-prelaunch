@@ -74,3 +74,12 @@ Every action works without 3D: the HTML updates, and the world only adds the cho
 - Shadow-casting light.
 - A swipeable row of tags under the world on phones.
 - Sounds (off by default).
+
+## Tile glass
+
+The ground tiles are "liquid glass": a `MeshPhysicalMaterial` with a small shader patch (`tileMat` and `glass` in `src/world/world3d.js`). The patch makes the centre clear, the rim denser and brighter, adds a sheen across the top, and draws a thin blue border along each tile's rounded edge. The settings to tune:
+- `glass.uBorder`: border colour (default: the brand blue)
+- `glass.uBorderStrength`: how strong the border is (0 to 1)
+- `glass.uSheen`: the light streak across the top
+- `tileMat.opacity`: how clear the centres are
+- `--om-world-glow` / `--om-world-glow-2`: the light under the glass
