@@ -75,11 +75,20 @@ Every action works without 3D: the HTML updates, and the world only adds the cho
 - A swipeable row of tags under the world on phones.
 - Sounds (off by default).
 
-## Tile glass
+## Tiles
 
-The ground tiles are "liquid glass": a `MeshPhysicalMaterial` with a small shader patch (`tileMat` and `glass` in `src/world/world3d.js`). The patch makes the centre clear, the rim denser and brighter, adds a sheen across the top, and draws a thin blue border along each tile's rounded edge. The settings to tune:
-- `glass.uBorder`: border colour (default: the brand blue)
-- `glass.uBorderStrength`: how strong the border is (0 to 1)
-- `glass.uSheen`: the light streak across the top
-- `tileMat.opacity`: how clear the centres are
-- `--om-world-glow` / `--om-world-glow-2`: the light under the glass
+The ground tiles are thin glossy slabs: a `MeshPhysicalMaterial` with a small shader patch (`tileMat` and `glass` in `src/world/world3d.js`).
+- **Top face:** a soft round cloud of colour in the middle, paling toward the edge, with a fine light line on the edge and a gloss streak. It's painted after lighting, so the colours show exactly as set.
+- **Sides:** white with a faint colour shimmer.
+
+**Colours** (in `src/styles/site.css`):
+- `--om-world-tile`: zone tiles (light blue)
+- `--om-world-road`: bridges between zones (aqua); bridge tiles blend from the zone colour over about 3 tiles
+- `--om-world-under-ball`: the tile under the ball. It is weighted by distance from the ball, so it moves smoothly as the ball rolls (`lightUnderBall`).
+
+**Shape and finish** (`glass` uniforms):
+- `uPale`: how much paler the edge is
+- `uEdge`: the edge line
+- `uShimmer`: the side shimmer
+- `uGloss`: the gloss streak
+- `TH`: slab thickness

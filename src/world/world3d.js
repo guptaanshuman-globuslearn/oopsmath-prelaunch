@@ -30,22 +30,22 @@ export function createWorld(canvas, model, theme, opts) {
   const pmrem = new T.PMREMGenerator(renderer);
   const envMap = pmrem.fromScene(new RoomEnvironment(), .04).texture;
 
-  /* tiles: glossy frosted-glass slabs over a blue light. Each zone sits on a soft glow that bleeds through
-     the gaps and the glass; tiles pick up more blue toward the zone's centre. */
-  const TH = .12, TOP = TH + .002;
+  /* tiles: thin glossy slabs. The top is a soft gradient (deeper colour in the middle, paler toward the edge),
+     the sides are bright white with a faint shimmer, and a fine light line traces each edge.
+     Colours: zone tiles light blue, bridges (road between zones) aqua, blended over a few tiles where a
+     bridge meets a zone; the tile under the ball turns deeper blue and the colour follows it smoothly. */
+  const TH = .07, TOP = TH + .002;
   const cellList = [...model.cells.values()];
-  // liquid glass: clear in the middle, denser and brighter toward the rim, a soft sheen across the top,
-  // and a thin blue border along each tile's rounded edge (all in a small shader patch below)
   const tileMat = new T.MeshPhysicalMaterial({
-    color: 0xffffff, roughness: .08, metalness: 0, clearcoat: 1, clearcoatRoughness: .04,
-    envMap, envMapIntensity: .9, transparent: true, opacity: .6,
-    emissive: new T.Color(theme.glow), emissiveIntensity: .04
+    color: 0xffffff, roughness: .28, metalness: 0, clearcoat: 1, clearcoatRoughness: .08,
+    envMap, envMapIntensity: .7
   });
   const glass = {
-    uBorder: { value: new T.Color(theme.brand) },      // the rim colour
-    uBorderStrength: { value: .45 },                    // how blue the border is (0..1)
-    uSheen: { value: .16 },                             // the light streak across the top
-    uHalf: { value: .45 }, uRadius: { value: .2 }       // tile shape: half size and corner radius
+    uHalf: { value: .47 }, uRadius: { value: .07 }, uTop: { value: TH },  // tile shape
+    uPale: { value: .5 },        // how much paler the top gets toward its edge (0..1)
+    uEdge: { value: .55 },        // the fine light line along the top edge
+    uShimmer: { value: .22 },     // colour shimmer on the white sides
+    uGloss: { value: .1 }         // the soft gloss streak across the top
   };
   tileMat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, glass);
@@ -55,43 +55,81 @@ export function createWorld(canvas, model, theme, opts) {
     sh.fragmentShader = sh.fragmentShader
       .replace("#include <common>", `#include <common>
 varying vec3 vTileLocal;
-uniform vec3 uBorder; uniform float uBorderStrength, uSheen, uHalf, uRadius;`)
+uniform float uHalf, uRadius, uTop, uPale, uEdge, uShimmer, uGloss;
+vec3 tileTopCol; float tileIsTop;
+float tileDist() { // signed distance to the tile outline: about -uHalf in the middle, 0 at the top face's edge
+  vec2 q = abs(vTileLocal.xz) - vec2(uHalf - uRadius);
+  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uRadius;
+}`)
+      .replace("#include <color_fragment>", `#include <color_fragment>
+{
+  float d = tileDist();
+  float isTop = step(uTop - 0.004, vTileLocal.y);
+  vec3 tint = diffuseColor.rgb;
+  // a soft round cloud of colour in the middle, paling toward the edge
+  float core = 1.0 - smoothstep(0.05, 1.0, length(vTileLocal.xz) / (uHalf * 1.3));
+  core = min(core, smoothstep(0.0, -0.1, d) * 0.4 + 0.6);
+  vec3 topCol = mix(mix(tint, vec3(1.0), uPale), tint, pow(core, 0.7));
+  float k = (vTileLocal.x - vTileLocal.z) * 1.4;
+  vec3 shimmer = 0.5 + 0.5 * cos(6.2832 * (k + vec3(0.0, 0.33, 0.67)));
+  vec3 sideCol = mix(mix(vec3(1.0), tint, 0.18), shimmer, uShimmer);
+  diffuseColor.rgb = mix(sideCol, topCol, isTop);
+  tileTopCol = topCol; tileIsTop = isTop;
+}`)
       .replace("#include <opaque_fragment>", `
 {
-  // distance to the tile's rounded-rectangle outline (0 on the top face's edge, >0 on the bevel)
-  vec2 q = abs(vTileLocal.xz) - vec2(uHalf - uRadius);
-  float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uRadius;
-  float border = smoothstep(-0.055, -0.012, d);
-  float fres = pow(1.0 - saturate(abs(dot(normal, geometryViewDir))), 2.5);
-  float sheen = smoothstep(0.15, -0.55, vTileLocal.x + vTileLocal.z) * step(0.1, normal.y);
-  outgoingLight = mix(outgoingLight, uBorder * 1.15, border * uBorderStrength);
-  outgoingLight += vec3(1.0) * (uSheen * sheen + 0.35 * fres);
-  diffuseColor.a = clamp(diffuseColor.a + border * 0.3 + fres * 0.35, 0.0, 1.0);
+  float d = tileDist();
+  float isTop = tileIsTop;
+  float edge = smoothstep(-0.035, -0.004, d) * isTop;
+  // the top shows its colours as painted (the scene's bright light would wash pale tints to white),
+  // plus a soft diagonal gloss streak
+  float gloss = smoothstep(0.12, -0.5, vTileLocal.x + vTileLocal.z) * smoothstep(-0.95, -0.3, vTileLocal.x + vTileLocal.z);
+  outgoingLight = mix(outgoingLight, tileTopCol * 1.02 + vec3(uGloss * gloss), isTop);
+  float fres = pow(1.0 - saturate(abs(dot(normal, geometryViewDir))), 3.0);
+  outgoingLight = mix(outgoingLight, vec3(1.0), edge * uEdge);
+  outgoingLight += vec3(0.85, 0.92, 1.0) * fres * 0.25;
 }
 #include <opaque_fragment>`);
   };
-  const tiles = new T.InstancedMesh(kit.slabGeo(.9, .9, TH, .2), tileMat, cellList.length);
-  tiles.renderOrder = -2; // drawn before blob shadows and labels, which sit on top of the glass
+  const tiles = new T.InstancedMesh(kit.slabGeo(.94, .94, TH, glass.uRadius.value), tileMat, cellList.length);
+  tiles.renderOrder = -2;
   const m4 = new T.Matrix4(), col = new T.Color();
   const tileIndex = new Map();
-  const tileBase = new T.Color(theme.tile), roadBase = new T.Color(theme.road), tileBlue = new T.Color(theme.brandTint);
+  const zoneCol = new T.Color(theme.tile), bridgeCol = new T.Color(theme.road), underCol = new T.Color(theme.underBall);
   const half = model.world.zoneSize / 2;
+  // how far each bridge tile is from the nearest zone tile, for the colour blend
+  const zoneCells = cellList.filter(c => c.zone);
+  const baseCol = cellList.map(c => {
+    if (c.zone) return zoneCol.clone();
+    let d = Infinity; for (const z of zoneCells) { const e = Math.hypot(z.i - c.i, z.j - c.j); if (e < d) d = e; }
+    const t = Math.min(1, Math.max(0, (d - .5) / 3)); return zoneCol.clone().lerp(bridgeCol, t * t * (3 - 2 * t));
+  });
   cellList.forEach((c, k) => {
     m4.makeTranslation(c.i + .5, 0, c.j + .5); tiles.setMatrixAt(k, m4);
-    if (c.zone) {
-      const z = model.zones.find(zz => zz.z.id === c.zone);
-      const d = z ? Math.hypot(c.i + .5 - (z.i0 + half), c.j + .5 - (z.j0 + half)) / (half * 1.41) : 1;
-      col.copy(tileBase).lerp(tileBlue, .55 * Math.max(0, 1 - d) ** 1.4);
-    } else col.copy(roadBase);
-    tiles.setColorAt(k, col); tileIndex.set(c.i + "," + c.j, k);
+    tiles.setColorAt(k, baseCol[k]); tileIndex.set(c.i + "," + c.j, k);
   });
   scene.add(tiles);
+  // the tile under the ball: weight falls off with distance from the ball, so it changes smoothly as it rolls
+  let lit = new Map(), lastBX = NaN, lastBZ = NaN;
+  function lightUnderBall(x, z) {
+    if (Math.abs(x - lastBX) + Math.abs(z - lastBZ) < 1e-4) return;
+    lastBX = x; lastBZ = z;
+    const next = new Map();
+    for (let i = Math.floor(x) - 1; i <= Math.floor(x) + 1; i++) for (let j = Math.floor(z) - 1; j <= Math.floor(z) + 1; j++) {
+      const k = tileIndex.get(i + "," + j); if (k == null) continue;
+      const u = Math.min(1, Math.max(0, (Math.hypot(i + .5 - x, j + .5 - z) - .22) / .72));
+      const w = 1 - u * u * (3 - 2 * u); if (w > .001) next.set(k, w);
+    }
+    lit.forEach((w, k) => { if (!next.has(k)) tiles.setColorAt(k, baseCol[k]); });
+    next.forEach((w, k) => tiles.setColorAt(k, col.copy(baseCol[k]).lerp(underCol, w)));
+    lit = next; tiles.instanceColor.needsUpdate = true;
+  }
   const glowTex = (() => {
     const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d");
     const g = x.createRadialGradient(128, 128, 6, 128, 128, 126);
     const a = new T.Color(theme.glow), b = new T.Color(theme.glow2), rgb = (cc, al) => `rgba(${Math.round(cc.r * 255)},${Math.round(cc.g * 255)},${Math.round(cc.b * 255)},${al})`;
     a.convertLinearToSRGB(); b.convertLinearToSRGB();
-    g.addColorStop(0, rgb(a, .7)); g.addColorStop(.45, rgb(b, .3)); g.addColorStop(1, rgb(b, 0));
+    g.addColorStop(0, rgb(a, .45)); g.addColorStop(.45, rgb(b, .2)); g.addColorStop(1, rgb(b, 0));
     x.fillStyle = g; x.fillRect(0, 0, 256, 256);
     const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
   })();
@@ -283,6 +321,7 @@ uniform vec3 uBorder; uniform float uBorderStrength, uSheen, uHalf, uRadius;`)
     }
     for (let k = tweens.length - 1; k >= 0; k--) { const w = tweens[k]; w.t += rdt; const u = Math.min(1, w.t / w.dur); w.fn(u); if (u >= 1) { tweens.splice(k, 1); w.done && w.done(); } }
     const chBusy = ch.update(rdt, t, { moving, lift, sx, sy });
+    lightUnderBall(ch.root.position.x, ch.root.position.z);
     ballShadow.position.set(ch.root.position.x, TOP + .004, ch.root.position.z); ballShadow.scale.setScalar(.9 * Math.max(.3, 1 - (lift + ch.hopY) / 3));
     let animBusy = false;
     animated.forEach(g => { if (g.userData.update(t, rdt)) animBusy = true; });

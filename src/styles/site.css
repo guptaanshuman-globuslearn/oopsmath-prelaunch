@@ -11,7 +11,7 @@
   --om-font-display:'Archivo Variable','Archivo',system-ui,sans-serif;
   --om-font-body:'Inter Variable','Inter',system-ui,sans-serif;
   /* 3D world shades (read by src/world/theme.js) */
-  --om-world-tile:#F7FAFF; --om-world-road:#CFDCFF; --om-world-sky:#F2F6FD; --om-world-ground:#B9C8EC;
+  --om-world-tile:#A9C4FF; --om-world-road:#8EDCEF; --om-world-under-ball:#3A64FF; --om-world-sky:#F2F6FD; --om-world-ground:#B9C8EC;
   --om-world-screen:#0D1A4A; --om-world-stone:#C3CCE0; --om-world-belt:#27304F;
   --om-world-correct:#1FA67A; --om-world-wrong:#E2504E; --om-world-warning:#EFA43C;
   --om-world-glow:#3D6BFF; --om-world-glow-2:#38C6FF;   /* the blue light under the glass tiles */
